@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Custom Colors ── */
+  --color-prism-blue: #2998D8;
+  --color-prism-magenta: #D9388A;
+  --color-prism-amber: #F2A922;
+  --color-prism-green: #7CB342;
+  --color-prism-violet: #5B4B9E;
+  --color-prism-coral: #D95D39;
+
+  --color-success: #2E7D32;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B26A00;
+  --color-on-warning: #0F0F0F;
+
+  /* Light scheme */
+  --color-light-primary: #006290;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #CAE6FF;
+  --color-light-on-primary-container: #001E30;
+  --color-light-secondary: #B4136D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFD9E4;
+  --color-light-on-secondary-container: #3E0022;
+  --color-light-tertiary: #7D5400;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFDDB0;
+  --color-light-on-tertiary-container: #281800;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F6F9FF;
+  --color-light-on-background: #181C20;
+  --color-light-surface: #F6F9FF;
+  --color-light-surface-dim: #D7DAE0;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F4F9;
+  --color-light-surface-container: #EBEEF4;
+  --color-light-surface-container-high: #E5E8EE;
+  --color-light-surface-container-highest: #DFE3E8;
+  --color-light-on-surface: #181C20;
+  --color-light-surface-variant: #DBE3EE;
+  --color-light-on-surface-variant: #3F4850;
+  --color-light-outline: #6F7881;
+  --color-light-outline-variant: #BFC7D1;
+  --color-light-inverse-surface: #2D3135;
+  --color-light-inverse-on-surface: #EEF1F6;
+  --color-light-inverse-primary: #8ECDFF;
+
+  /* Dark scheme */
+  --color-dark-primary: #8ECDFF;
+  --color-dark-on-primary: #00344F;
+  --color-dark-primary-container: #004B70;
+  --color-dark-on-primary-container: #CAE6FF;
+  --color-dark-secondary: #FFB0CD;
+  --color-dark-on-secondary: #640039;
+  --color-dark-secondary-container: #8C0053;
+  --color-dark-on-secondary-container: #FFD9E4;
+  --color-dark-tertiary: #FFBA47;
+  --color-dark-on-tertiary: #442C00;
+  --color-dark-tertiary-container: #614000;
+  --color-dark-on-tertiary-container: #FFDDB0;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0F1418;
+  --color-dark-on-background: #DFE3E8;
+  --color-dark-surface: #0F1418;
+  --color-dark-surface-dim: #0A0F12;
+  --color-dark-surface-bright: #353A3E;
+  --color-dark-surface-container-lowest: #0A0F12;
+  --color-dark-surface-container-low: #181C20;
+  --color-dark-surface-container: #1C2024;
+  --color-dark-surface-container-high: #262A2F;
+  --color-dark-surface-container-highest: #31353A;
+  --color-dark-on-surface: #DFE3E8;
+  --color-dark-surface-variant: #3F4850;
+  --color-dark-on-surface-variant: #BFC7D1;
+  --color-dark-outline: #89929B;
+  --color-dark-outline-variant: #3F4850;
+  --color-dark-inverse-surface: #DFE3E8;
+  --color-dark-inverse-on-surface: #2D3135;
+  --color-dark-inverse-primary: #006494;
+
+  /* ── Border Radius ── */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* ── Spacing ── */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-md: 48px;
+  --spacing-section-lg: 64px;
+  --spacing-page-margin: 24px;
+
+  /* ── Font Families ── */
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* ── Font Sizes ── */
+  --font-size-display-lg: 56px;
+  --line-height-display-lg: 62px;
+  --letter-spacing-display-lg: -1px;
+
+  --font-size-display-lg-mobile: 32px;
+  --line-height-display-lg-mobile: 38px;
+  --letter-spacing-display-lg-mobile: -0.5px;
+
+  --font-size-display-md: 40px;
+  --line-height-display-md: 46px;
+  --letter-spacing-display-md: -0.75px;
+
+  --font-size-display-md-mobile: 28px;
+  --line-height-display-md-mobile: 34px;
+  --letter-spacing-display-md-mobile: -0.4px;
+
+  --font-size-headline-lg: 32px;
+  --line-height-headline-lg: 38px;
+  --letter-spacing-headline-lg: -0.4px;
+
+  --font-size-headline-md: 24px;
+  --line-height-headline-md: 30px;
+  --letter-spacing-headline-md: -0.25px;
+
+  --font-size-title-lg: 20px;
+  --line-height-title-lg: 26px;
+
+  --font-size-title-md: 16px;
+  --line-height-title-md: 22px;
+
+  --font-size-body-lg: 18px;
+  --line-height-body-lg: 28px;
+
+  --font-size-body-md: 15px;
+  --line-height-body-md: 24px;
+
+  --font-size-label-lg: 14px;
+  --line-height-label-lg: 20px;
+
+  --font-size-label-sm: 12px;
+  --line-height-label-sm: 16px;
+
+  --font-size-mono-sm: 12px;
+  --line-height-mono-sm: 16px;
+
+  /* ── Transitions ── */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-card-lift: 280ms;
+  --transition-duration-surface-enter: 380ms;
+
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-card-lift: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .tilt-3d {
+    transform-style: preserve-3d;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tilt-3d:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d:hover {
+    transform: none;
+  }
 }

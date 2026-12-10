@@ -1,0 +1,93 @@
+'use client'
+import Link from 'next/link'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
+  { href: '/programs-events', label: 'Programs & Events' },
+  { href: '/members-directory', label: 'Members Directory' },
+  { href: '/leadership-team', label: 'Leadership Team' },
+  { href: '/charity-welfare', label: 'Charity & Welfare' },
+  { href: '/contact', label: 'Contact Us' },
+]
+
+export default function Navbar() {
+  const pathname = usePathname()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <header className="sticky top-0 z-50 bg-light-surface-container-lowest/80 backdrop-blur-md border-b border-light-outline-variant/50">
+      <div className="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <Image
+            src="/ema-logo.png"
+            alt="EMA Manjeri Global Logo"
+            width={44}
+            height={44}
+            className="rounded-full object-contain"
+            priority
+          />
+          <span className="font-display font-bold text-title-lg text-light-on-surface hidden sm:block">EMA Manjeri Global</span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-3 py-2 rounded-full font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ${
+                  isActive
+                    ? 'bg-light-primary-container text-light-on-primary-container'
+                    : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
+                }`}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
+        </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="lg:hidden p-2 rounded-md text-light-on-surface"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span className="material-symbols-outlined">{menuOpen ? 'close' : 'menu'}</span>
+        </button>
+      </div>
+
+      {/* Mobile Nav Drawer */}
+      {menuOpen && (
+        <nav className="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant/50 px-page-margin py-gutter-md flex flex-col gap-1">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-3 py-2 rounded-full font-label text-label-lg transition-colors duration-state-change ${
+                  isActive
+                    ? 'bg-light-primary-container text-light-on-primary-container'
+                    : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
+                }`}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
+        </nav>
+      )}
+    </header>
+  )
+}
