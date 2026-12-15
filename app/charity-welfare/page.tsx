@@ -39,7 +39,9 @@ export default function CharityWelfarePage() {
             </div>
             <div className="lg:col-span-5">
               <div className="tilt-3d rounded-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/60 shadow-xl flex flex-col items-center justify-center gap-gutter-lg p-gutter-xl h-72">
-                <Image src="/ema-logo.png" alt="EMA Manjeri Global" width={100} height={100} className="object-contain drop-shadow-md" />
+                <div className="w-32 h-32 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
+                  <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global Arts & Sports Club" width={128} height={128} className="object-contain w-full h-full drop-shadow-md" />
+                </div>
                 <div className="text-center">
                   <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
                   <p className="font-body text-body-md text-light-on-surface-variant">Charity &amp; Welfare Trust</p>

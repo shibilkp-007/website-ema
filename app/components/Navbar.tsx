@@ -23,14 +23,16 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
-          <Image
-            src="/ema-logo.png"
-            alt="EMA Manjeri Global Logo"
-            width={44}
-            height={44}
-            className="rounded-full object-contain"
-            priority
-          />
+          <div className="w-11 h-11 rounded-lg bg-white shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+            <Image
+              src="/ema-arts-sports-logo.jpeg"
+              alt="EMA Manjeri Global Arts & Sports Club Logo"
+              width={44}
+              height={44}
+              className="object-contain w-full h-full"
+              priority
+            />
+          </div>
           <span className="font-display font-bold text-title-lg text-light-on-surface hidden sm:block">EMA Manjeri Global</span>
         </Link>
 

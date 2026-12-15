@@ -4,14 +4,8 @@ import LeaderCard from '../components/LeaderCard'
 
 export const metadata = { title: 'Leadership Team — EMA Manjeri Global' }
 
-const allMembers = [
-  // Row 1
-  {
-    title: 'President',
-    name: 'Shameem K P',
-    desc: 'Leads global chapter coordination and oversees trust governance.',
-    img: '/shameem-kp.jpg.png',
-  },
+// ── Section 1: EMA Manjeri Global Trust ──────────────────────────────────────
+const imaTrustMembers = [
   {
     title: 'Chairman',
     name: 'Mohamed Hussain KN',
@@ -28,7 +22,7 @@ const allMembers = [
     title: 'General Secretary',
     name: 'Faisal Babu',
     desc: 'Manages administrative operations, chapter communications, and member registry.',
-    img: '/faisal-babu.jpg.png',
+    img: '/faisal-babu.jpg.jpeg',
   },
   {
     title: 'Treasurer',
@@ -36,7 +30,16 @@ const allMembers = [
     desc: 'Oversees financial management, charity fund disbursement, and annual audit compliance.',
     img: '/shabeer-pappini.jpg.png.png',
   },
-  // Row 2
+]
+
+// ── Section 2: EMA Central Committee Dubai ───────────────────────────────────
+const imaDubaiMembers = [
+  {
+    title: 'President',
+    name: 'Shameem K P',
+    desc: 'Leads global chapter coordination and oversees trust governance.',
+    img: '/shameem-kp.jpg.jpeg',
+  },
   {
     title: 'Working President',
     name: 'Ramsi P',
@@ -47,32 +50,31 @@ const allMembers = [
     title: 'Vice President',
     name: 'Rijas P',
     desc: 'Assists in strategic direction and represents the trust in key community engagements.',
-    img: '/rijas-p.jpg.png',
+    img: '/rijas-p.jpg.jpeg',
   },
   {
     title: 'Vice President',
     name: 'Shabeer PM',
     desc: 'Supports inter-chapter coordination and community welfare initiatives.',
-    img: '/shabeer-pm.jpg.png',
+    img: '/shabeer-pm.jpg.jpeg',
   },
   {
     title: 'Joint Treasurer',
     name: 'Ashkar',
     desc: 'Assists in financial management and charity fund disbursement.',
-    img: '/ashkar.jpg.png',
+    img: '/ashkar.jpg.jpeg',
   },
   {
     title: 'Organising Secretary',
     name: 'Sinal',
     desc: 'Plans and executes events, programs, and community gatherings globally.',
-    img: '/sinal.jpg.png',
+    img: '/sinal.jpg.jpeg',
   },
-  // Row 3
   {
     title: 'Secretary',
     name: 'Ramees',
     desc: 'Handles official correspondence and maintains trust documentation.',
-    img: '/ramees.jpg.png',
+    img: '/ramees.jpg.jpeg',
   },
   {
     title: 'Secretary',
@@ -90,21 +92,14 @@ const allMembers = [
     title: 'Arts & Sports Convener',
     name: 'Saleem',
     desc: 'Organises cultural, arts, and sports activities for the community.',
-    img: '/saleem.jpg.png',
+    img: '/saleem.jpg.jpeg',
   },
   {
     title: 'IT Coordinator',
     name: 'Shanil',
     desc: 'Manages digital infrastructure, website, and technology initiatives.',
-    img: '/shanil.jpg.png',
+    img: '/shanil.jpg.jpeg',
   },
-]
-
-// Split into rows of 5
-const rows = [
-  allMembers.slice(0, 5),
-  allMembers.slice(5, 10),
-  allMembers.slice(10, 15),
 ]
 
 export default function LeadershipPage() {
@@ -123,25 +118,68 @@ export default function LeadershipPage() {
             Central Committee · 2025–2027
           </span>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-sm">
-            EMA Manjeri Global<br />Central Committee
+            Leadership &amp; Team
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-gutter-sm">
-            Meet the elected office bearers of EMA Manjeri Global Central Committee, guiding the trust and coordinating welfare activities across all global chapters.
+            Meet the elected office bearers guiding EMA Manjeri Global across all chapters and committees worldwide.
           </p>
         </section>
 
-        {/* All members — 3 rows of 5 */}
-        <section className="max-w-7xl mx-auto px-page-margin pb-section-lg flex flex-col gap-gutter-xl">
-          {rows.map((row, rowIndex) => (
-            <div
-              key={rowIndex}
-              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-gutter-lg"
-            >
-              {row.map((member) => (
-                <LeaderCard key={member.name} {...member} />
-              ))}
+        {/* ── Section 1: EMA Manjeri Global Trust ── */}
+        <section className="max-w-7xl mx-auto px-page-margin pb-section-md">
+          <div className="mb-gutter-xl rounded-2xl overflow-hidden shadow-md">
+            <div className="bg-gradient-to-r from-light-primary to-[#1a56a0] px-8 py-6 flex items-center gap-4">
+              <div className="w-1 self-stretch rounded-full bg-white/50" />
+              <div>
+                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">Section 01</p>
+                <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
+                  EMA Manjeri Global Trust
+                </h2>
+              </div>
             </div>
-          ))}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-gutter-lg">
+            {imaTrustMembers.map((member) => (
+              <LeaderCard key={member.name} {...member} />
+            ))}
+          </div>
+        </section>
+
+        {/* ── Section 2: EMA Central Committee Dubai ── */}
+        <section className="max-w-7xl mx-auto px-page-margin pb-section-md">
+          <div className="mb-gutter-xl rounded-2xl overflow-hidden shadow-md">
+            <div className="bg-gradient-to-r from-[#0f4c8a] to-[#1a7abf] px-8 py-6 flex items-center gap-4">
+              <div className="w-1 self-stretch rounded-full bg-white/50" />
+              <div>
+                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">Section 02</p>
+                <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
+                  EMA Central Committee Dubai
+                </h2>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-gutter-lg">
+            {imaDubaiMembers.map((member) => (
+              <LeaderCard key={member.name} {...member} />
+            ))}
+          </div>
+        </section>
+
+        {/* ── Section 3: EMA Global Club ── */}
+        <section className="max-w-7xl mx-auto px-page-margin pb-section-lg">
+          <div className="mb-gutter-xl rounded-2xl overflow-hidden shadow-md">
+            <div className="bg-gradient-to-r from-[#2d6a4f] to-[#40916c] px-8 py-6 flex items-center gap-4">
+              <div className="w-1 self-stretch rounded-full bg-white/50" />
+              <div>
+                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">Section 03</p>
+                <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
+                  EMA Global Club
+                </h2>
+              </div>
+            </div>
+          </div>
+          {/* Members will be added here */}
+          <div className="h-32" />
         </section>
 
       </main>

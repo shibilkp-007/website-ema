@@ -47,8 +47,10 @@ export default function ProgramsEventsPage() {
               </p>
             </div>
             <div className="lg:col-span-6">
-              <div className="tilt-3d rounded-xl bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 p-gutter-md shadow-xl flex flex-col items-center justify-center gap-gutter-lg h-64">
-                <Image src="/ema-logo.png" alt="EMA Manjeri Global" width={100} height={100} className="object-contain drop-shadow-md" />
+              <div className="tilt-3d rounded-xl bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 p-gutter-md shadow-xl flex flex-col items-center justify-center gap-gutter-lg py-8">
+                <div className="w-36 h-36 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
+                  <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global Arts & Sports Club" width={144} height={144} className="object-contain w-full h-full" />
+                </div>
                 <div className="text-center">
                   <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
                   <p className="font-body text-body-md text-light-on-surface-variant">Programs &amp; Community Events</p>

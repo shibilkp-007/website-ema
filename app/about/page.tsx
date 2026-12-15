@@ -85,8 +85,8 @@ export default function AboutPage() {
                 style={{ background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 60%, #f0e8ff 100%)' }}>
                 <div className="absolute top-[-30px] right-[-30px] w-40 h-40 rounded-full bg-light-primary/10 blur-2xl" />
                 <div className="relative z-10 flex flex-col items-center justify-center gap-4 py-10 px-6 text-center">
-                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg flex items-center justify-center p-2">
-                    <Image src="/ema-logo.png" alt="EMA Manjeri Global" width={64} height={64} className="object-contain" />
+                  <div className="w-28 h-28 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
+                    <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global Arts & Sports Club" width={112} height={112} className="object-contain w-full h-full" />
                   </div>
                   <div>
                     <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global Trust</p>
@@ -195,7 +195,7 @@ export default function AboutPage() {
                   { year: '2010', title: 'Free Medicine Program', desc: 'Monthly free medicine distribution started, serving hundreds of underprivileged families.' },
                   { year: '2015', title: 'Global Expansion', desc: 'Chapters established across Europe and North America, reaching 10+ countries.' },
                   { year: '2020', title: 'COVID Relief', desc: 'Mobilized ₹50 lakhs in emergency relief aid for community members affected by the pandemic.' },
-                  { year: '2024', title: '18 Chapters Worldwide', desc: 'Operating 18 active chapters across 15+ countries with 5000+ members.' },
+                  { year: '2024', title: '18 Chapters Worldwide', desc: 'Operating 18 active chapters across 15+ countries with 15,000+ expected members.' },
                 ].map((event, i) => (
                   <div key={event.year}
                     className={`relative flex flex-col md:flex-row items-center gap-6 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
