@@ -3,25 +3,27 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-
-const events = [
-  { id: 1, category: 'annual', title: '22nd Annual Global Pravasi Meet', date: 'December 27–28, 2025', location: 'Manjeri, Kerala', desc: 'The flagship annual gathering of Manjerians from across the globe. Cultural programs, welfare awards, and community deliberations.', icon: 'event', color: 'bg-prism-blue/10 text-prism-blue', badge: 'Global Meet' },
-  { id: 2, category: 'medical', title: 'Free Health Camp – Karuvambram', date: 'November 15, 2025', location: 'Karuvambram, Manjeri', desc: 'Free medical check-ups, blood tests, and consultations. Supported by volunteer doctors from UAE and Kerala.', icon: 'medical_services', color: 'bg-prism-magenta/10 text-prism-magenta', badge: 'Health Camp' },
-  { id: 3, category: 'education', title: 'Scholarship Awards Ceremony 2025', date: 'October 10, 2025', location: 'Manjeri Municipal Hall', desc: 'Annual scholarship awards for 50+ meritorious students from underprivileged families.', icon: 'school', color: 'bg-prism-green/10 text-prism-green', badge: 'Education' },
-  { id: 4, category: 'medical', title: 'Blood Donation Camp – UAE Chapter', date: 'September 20, 2025', location: 'Dubai, UAE', desc: 'Organized by the UAE chapter in collaboration with Dubai Health Authority. Open to all Manjerians.', icon: 'bloodtype', color: 'bg-prism-coral/10 text-prism-coral', badge: 'Health Camp' },
-  { id: 5, category: 'annual', title: 'GCC Leadership Summit', date: 'August 5, 2025', location: 'Abu Dhabi, UAE', desc: 'All GCC chapter presidents and coordinators gather for strategic planning and welfare fund review.', icon: 'groups_3', color: 'bg-prism-amber/10 text-prism-amber', badge: 'Global Meet' },
-  { id: 6, category: 'education', title: 'Career Guidance Workshop', date: 'July 18, 2025', location: 'Manjeri, Kerala', desc: 'Guidance sessions for school leavers on higher education, overseas employment, and vocational training.', icon: 'work', color: 'bg-prism-violet/10 text-prism-violet', badge: 'Education' },
-]
-
-const filters = [
-  { key: 'all', label: 'All Events' },
-  { key: 'annual', label: 'Global Meets' },
-  { key: 'medical', label: 'Health Camps' },
-  { key: 'education', label: 'Education' },
-]
+import { useLanguage } from '../context/LanguageContext'
 
 export default function ProgramsEventsPage() {
+  const { t } = useLanguage()
   const [activeFilter, setActiveFilter] = useState('all')
+
+  const events = [
+    { id: 1, category: 'annual', titleKey: 'event1_title', date: 'December 27–28, 2025', location: 'Manjeri, Kerala', descKey: 'event1_desc', icon: 'event', color: 'bg-prism-blue/10 text-prism-blue', badgeKey: 'badge_global' },
+    { id: 2, category: 'medical', titleKey: 'event2_title', date: 'November 15, 2025', location: 'Karuvambram, Manjeri', descKey: 'event2_desc', icon: 'medical_services', color: 'bg-prism-magenta/10 text-prism-magenta', badgeKey: 'badge_health' },
+    { id: 3, category: 'education', titleKey: 'event3_title', date: 'October 10, 2025', location: 'Manjeri Municipal Hall', descKey: 'event3_desc', icon: 'school', color: 'bg-prism-green/10 text-prism-green', badgeKey: 'badge_education' },
+    { id: 4, category: 'medical', titleKey: 'event4_title', date: 'September 20, 2025', location: 'Dubai, UAE', descKey: 'event4_desc', icon: 'bloodtype', color: 'bg-prism-coral/10 text-prism-coral', badgeKey: 'badge_health' },
+    { id: 5, category: 'annual', titleKey: 'event5_title', date: 'August 5, 2025', location: 'Abu Dhabi, UAE', descKey: 'event5_desc', icon: 'groups_3', color: 'bg-prism-amber/10 text-prism-amber', badgeKey: 'badge_global' },
+    { id: 6, category: 'education', titleKey: 'event6_title', date: 'July 18, 2025', location: 'Manjeri, Kerala', descKey: 'event6_desc', icon: 'work', color: 'bg-prism-violet/10 text-prism-violet', badgeKey: 'badge_education' },
+  ]
+
+  const filters = [
+    { key: 'all', labelKey: 'filter_all' },
+    { key: 'annual', labelKey: 'filter_annual' },
+    { key: 'medical', labelKey: 'filter_medical' },
+    { key: 'education', labelKey: 'filter_education' },
+  ]
 
   const filtered = activeFilter === 'all' ? events : events.filter(e => e.category === activeFilter)
 
@@ -37,13 +39,13 @@ export default function ProgramsEventsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-6 flex flex-col gap-gutter-md">
               <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                Global Gatherings &amp; Camps
+                {t('events_badge')}
               </span>
               <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-                Programs &amp; Community Events
+                {t('events_h1')}
               </h1>
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose">
-                From annual global pravasi meets in Manjeri to chapter-led blood donation camps and student scholarships—filter upcoming events below.
+                {t('events_body')}
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -53,7 +55,7 @@ export default function ProgramsEventsPage() {
                 </div>
                 <div className="text-center">
                   <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">Programs &amp; Community Events</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{t('events_sub')}</p>
                 </div>
               </div>
             </div>
@@ -76,7 +78,7 @@ export default function ProgramsEventsPage() {
                     : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low'
                 }`}
               >
-                {f.label}
+                {t(f.labelKey)}
               </button>
             ))}
           </div>
@@ -91,8 +93,8 @@ export default function ProgramsEventsPage() {
                     <span className={`material-symbols-outlined text-title-lg ${textColor}`}>{event.icon}</span>
                   </div>
                   <div className="flex flex-col gap-gutter-xs">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm w-fit">{event.badge}</span>
-                    <h2 className="font-headline text-title-lg text-light-on-surface">{event.title}</h2>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm w-fit">{t(event.badgeKey)}</span>
+                    <h2 className="font-headline text-title-lg text-light-on-surface">{t(event.titleKey)}</h2>
                     <div className="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
                       <span className="material-symbols-outlined text-sm">calendar_today</span>
                       <span>{event.date}</span>
@@ -102,9 +104,9 @@ export default function ProgramsEventsPage() {
                       <span>{event.location}</span>
                     </div>
                   </div>
-                  <p className="font-body text-body-md text-light-on-surface-variant flex-1">{event.desc}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant flex-1">{t(event.descKey)}</p>
                   <a href="/contact" className="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
-                    RSVP to Attend
+                    {t('rsvp')}
                   </a>
                 </article>
               )

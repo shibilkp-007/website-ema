@@ -3,20 +3,22 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Us' },
-  { href: '/programs-events', label: 'Programs & Events' },
-  { href: '/members-directory', label: 'Members Directory' },
-  { href: '/leadership-team', label: 'Leadership Team' },
-  { href: '/charity-welfare', label: 'Charity & Welfare' },
-  { href: '/contact', label: 'Contact Us' },
-]
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Navbar() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { lang, setLang, t } = useLanguage()
+
+  const navLinks = [
+    { href: '/', label: t('nav_home') },
+    { href: '/about', label: t('nav_about') },
+    { href: '/programs-events', label: t('nav_programs') },
+    { href: '/members-directory', label: t('nav_members') },
+    { href: '/leadership-team', label: t('nav_leadership') },
+    { href: '/charity-welfare', label: t('nav_charity') },
+    { href: '/contact', label: t('nav_contact') },
+  ]
 
   return (
     <header className="sticky top-0 z-50 bg-light-surface-container-lowest/80 backdrop-blur-md border-b border-light-outline-variant/50">
@@ -57,14 +59,27 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="lg:hidden p-2 rounded-md text-light-on-surface"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className="material-symbols-outlined">{menuOpen ? 'close' : 'menu'}</span>
-        </button>
+        {/* Right side: Language switcher + Mobile menu */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Language Switcher */}
+          <button
+            onClick={() => setLang(lang === 'en' ? 'ml' : 'en')}
+            aria-label="Switch language"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors font-label text-label-sm text-light-on-surface"
+          >
+            <span className="text-base leading-none">{lang === 'en' ? '🇮🇳' : '🇬🇧'}</span>
+            <span className="font-semibold tracking-wide">{lang === 'en' ? 'മലയാളം' : 'English'}</span>
+          </button>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="lg:hidden p-2 rounded-md text-light-on-surface"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            <span className="material-symbols-outlined">{menuOpen ? 'close' : 'menu'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Nav Drawer */}

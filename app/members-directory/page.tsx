@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { useLanguage } from '../context/LanguageContext'
 
 const members = [
   { name: 'Abdul Rasheed K.', title: 'Civil Engineer', city: 'Karuvambram', location: 'Dubai, UAE', chapter: 'UAE Chapter', search: 'abdul rasheed dubai uae engineering' },
@@ -19,6 +20,7 @@ const members = [
 ]
 
 export default function MembersDirectoryPage() {
+  const { t } = useLanguage()
   const [query, setQuery] = useState('')
 
   const filtered = query.trim()
@@ -41,24 +43,24 @@ export default function MembersDirectoryPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
             <div className="flex flex-col gap-gutter-sm">
               <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">
-                OPEN ACCESS · NO LOGIN REQUIRED
+                {t('members_badge')}
               </span>
               <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
-                Global Members Directory
+                {t('members_h1')}
               </h1>
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose">
-                Find Manjerian chapter coordinators and community members across the GCC, Europe, North America, and India.
+                {t('members_body')}
               </p>
             </div>
             <div className="w-full md:w-80">
-              <label className="font-label text-label-lg text-light-on-surface block mb-gutter-xs">Search Members</label>
+              <label className="font-label text-label-lg text-light-on-surface block mb-gutter-xs">{t('members_search_label')}</label>
               <div className="relative flex items-center">
                 <span className="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none">search</span>
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Name, city, or chapter..."
+                  placeholder={t('members_search_placeholder')}
                   className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest/90 pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"
                 />
               </div>
@@ -70,7 +72,7 @@ export default function MembersDirectoryPage() {
           {filtered.length === 0 ? (
             <div className="text-center py-section-md">
               <span className="material-symbols-outlined text-5xl text-light-on-surface-variant">search_off</span>
-              <p className="font-body text-body-lg text-light-on-surface-variant mt-gutter-md">No members found for &ldquo;{query}&rdquo;</p>
+              <p className="font-body text-body-lg text-light-on-surface-variant mt-gutter-md">{t('members_not_found')} &ldquo;{query}&rdquo;</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">

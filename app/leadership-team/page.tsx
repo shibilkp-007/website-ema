@@ -1,8 +1,9 @@
+'use client'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import LeaderCard from '../components/LeaderCard'
+import { useLanguage } from '../context/LanguageContext'
 
-export const metadata = { title: 'Leadership Team — EMA Manjeri Global' }
 
 // ── Section 1: EMA Manjeri Global Trust ──────────────────────────────────────
 const imaTrustMembers = [
@@ -103,6 +104,7 @@ const imaDubaiMembers = [
 ]
 
 export default function LeadershipPage() {
+  const { t } = useLanguage()
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -115,13 +117,13 @@ export default function LeadershipPage() {
         {/* Page Header */}
         <section className="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
           <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
-            Central Committee · 2025–2027
+            {t('leadership_badge')}
           </span>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-sm">
-            Leadership &amp; Team
+            {t('leadership_h1')}
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-gutter-sm">
-            Meet the elected office bearers guiding EMA Manjeri Global across all chapters and committees worldwide.
+            {t('leadership_body')}
           </p>
         </section>
 
@@ -131,7 +133,7 @@ export default function LeadershipPage() {
             <div className="bg-gradient-to-r from-light-primary to-[#1a56a0] px-8 py-6 flex items-center gap-4">
               <div className="w-1 self-stretch rounded-full bg-white/50" />
               <div>
-                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">Section 01</p>
+                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">{t('section_01')}</p>
                 <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
                   EMA Manjeri Global Trust
                 </h2>
@@ -151,7 +153,7 @@ export default function LeadershipPage() {
             <div className="bg-gradient-to-r from-[#0f4c8a] to-[#1a7abf] px-8 py-6 flex items-center gap-4">
               <div className="w-1 self-stretch rounded-full bg-white/50" />
               <div>
-                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">Section 02</p>
+                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">{t('section_02')}</p>
                 <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
                   EMA Central Committee Dubai
                 </h2>
@@ -171,7 +173,7 @@ export default function LeadershipPage() {
             <div className="bg-gradient-to-r from-[#2d6a4f] to-[#40916c] px-8 py-6 flex items-center gap-4">
               <div className="w-1 self-stretch rounded-full bg-white/50" />
               <div>
-                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">Section 03</p>
+                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">{t('section_03')}</p>
                 <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
                   EMA Global Club
                 </h2>
