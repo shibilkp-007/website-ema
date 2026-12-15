@@ -10,7 +10,7 @@ const imaTrustMembers = [
     title: 'Chairman',
     name: 'Mohamed Hussain KN',
     desc: 'Chairs the board of trustees and provides strategic direction to the trust.',
-    img: '/mohamed-hussain-kn.jpg.png.jpeg',
+    img: '/mohamed-hussain-kn.jpg.png.png',
   },
   {
     title: 'Vice Chairman',
@@ -56,7 +56,7 @@ const imaDubaiMembers = [
     title: 'Vice President',
     name: 'Shabeer PM',
     desc: 'Supports inter-chapter coordination and community welfare initiatives.',
-    img: '/shabeer-pm.jpg.jpeg',
+    img: '/shabeer-pm.jpg.png',
   },
   {
     title: 'Joint Treasurer',
@@ -86,7 +86,7 @@ const imaDubaiMembers = [
     title: 'Auditor',
     name: 'Sivan',
     desc: 'Conducts independent audit of trust finances and ensures regulatory compliance.',
-    img: '/sivan.jpg.png',
+    img: '/Sivan.jpg.png',
   },
   {
     title: 'Arts & Sports Convener',
