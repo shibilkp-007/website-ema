@@ -5,20 +5,20 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
+  { href: '/programs-events', label: 'Programs & Events' },
+  { href: '/members-directory', label: 'Members Directory' },
+  { href: '/leadership-team', label: 'Leadership Team' },
+  { href: '/charity-welfare', label: 'Charity & Welfare' },
+  { href: '/contact', label: 'Contact Us' },
+]
+
 export default function Navbar() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
-  const { lang, setLang, t } = useLanguage()
-
-  const navLinks = [
-    { href: '/', label: t('nav_home') },
-    { href: '/about', label: t('nav_about') },
-    { href: '/programs-events', label: t('nav_programs') },
-    { href: '/members-directory', label: t('nav_members') },
-    { href: '/leadership-team', label: t('nav_leadership') },
-    { href: '/charity-welfare', label: t('nav_charity') },
-    { href: '/contact', label: t('nav_contact') },
-  ]
+  const { lang, setLang } = useLanguage()
 
   return (
     <header className="sticky top-0 z-50 bg-light-surface-container-lowest/80 backdrop-blur-md border-b border-light-outline-variant/50">

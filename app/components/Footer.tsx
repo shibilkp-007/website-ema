@@ -1,4 +1,5 @@
 'use client'
+'use client'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '../context/LanguageContext'
@@ -28,7 +29,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-gutter-sm">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
-              {t('footer_est')}
+              Est. 2003 · Manjeri, Kerala
             </span>
           </div>
 
@@ -103,13 +104,13 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-3 flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-title-md text-light-on-surface">{t('footer_links')}</h3>
+          <h3 className="font-headline text-title-md text-light-on-surface">Quick Links</h3>
           <nav className="flex flex-col gap-1">
             {[
-              { href: '/', label: t('nav_home') },
-              { href: '/about', label: t('nav_about') },
-              { href: '/leadership-team', label: t('nav_leadership') },
-              { href: '/members-directory', label: t('nav_members') },
+              { href: '/', label: 'Home' },
+              { href: '/about', label: 'About Us' },
+              { href: '/leadership-team', label: 'Leadership Team' },
+              { href: '/members-directory', label: 'Members Directory' },
             ].map((link) => (
               <Link key={link.href} href={link.href} className="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
                 {link.label}
@@ -119,7 +120,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-4 flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-title-md text-light-on-surface">{t('footer_contact')}</h3>
+          <h3 className="font-headline text-title-md text-light-on-surface">Contact</h3>
           <address className="not-italic flex flex-col gap-gutter-sm">
             <div className="flex items-start gap-gutter-sm">
               <span className="material-symbols-outlined text-light-on-surface-variant text-title-md mt-0.5">location_on</span>
@@ -134,7 +135,7 @@ export default function Footer() {
       </div>
       <div className="max-w-7xl mx-auto px-page-margin pb-gutter-lg">
         <p className="font-body text-body-md text-light-on-surface-variant text-center border-t border-light-outline-variant/40 pt-gutter-md">
-          {t('footer_rights')}
+          © {CURRENT_YEAR} EMA Manjeri Global Trust. All rights reserved.
         </p>
       </div>
     </footer>

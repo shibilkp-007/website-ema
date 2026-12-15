@@ -48,13 +48,14 @@ export default function HomePage() {
             {/* Headline */}
             <div className="flex flex-col gap-3 max-w-3xl">
               <p className="font-label text-label-lg text-white/70 uppercase tracking-widest">
-                {t('hero_est')}
+                Est. 2003 · Manjeri, Kerala
               </p>
               <h1 className="font-display font-bold text-white leading-tight"
                 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}>
-                {t('hero_heading1')}<br />
-                <span className="text-[#7dd3fc]">{t('hero_heading2')}</span>
+                Connecting Manjerians<br />
+                <span className="text-[#7dd3fc]">Worldwide.</span>
               </h1>
+              {/* ← translated body only */}
               <p className="font-body text-body-lg text-white/75 max-w-xl mx-auto">
                 {t('hero_body')}
               </p>
@@ -65,22 +66,22 @@ export default function HomePage() {
               <Link href="/charity-welfare"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-light-primary font-label text-label-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
                 <span className="material-symbols-outlined text-title-lg">volunteer_activism</span>
-                {t('hero_cta_charity')}
+                Explore Charity &amp; Welfare
               </Link>
               <Link href="/members-directory"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/50 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
                 <span className="material-symbols-outlined text-title-lg">groups</span>
-                {t('hero_cta_team')}
+                Team Behind
               </Link>
             </div>
 
             {/* Stats row */}
             <div className="flex flex-wrap justify-center gap-6 mt-2">
               {[
-                { value: '18+', label: t('stat_chapters') },
-                { value: '15,000+', label: t('stat_members') },
-                { value: '20+', label: t('stat_years') },
-                { value: '₹1Cr+', label: t('stat_aid') },
+                { value: '18+', label: 'Global Chapters' },
+                { value: '15,000+', label: 'Expected Members' },
+                { value: '20+', label: 'Years of Service' },
+                { value: '₹1Cr+', label: 'Aid Distributed' },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col items-center gap-0.5">
                   <span className="font-display font-bold text-white text-2xl">{s.value}</span>
@@ -103,20 +104,21 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-gutter-md">
               <h2 className="font-display text-headline-lg text-light-on-surface">
-                {t('welcome_heading')} <span className="text-light-primary">EMA Manjeri Global</span>
+                Welcome to <span className="text-light-primary">EMA Manjeri Global</span>
               </h2>
+              {/* ← translated body only */}
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose">
                 {t('welcome_body')}
               </p>
               <div className="flex flex-wrap gap-gutter-md mt-2">
                 <Link href="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-primary text-white font-label text-label-lg hover:opacity-90 transition-opacity shadow-md">
-                  {t('welcome_learn')}
+                  Learn About Us
                   <span className="material-symbols-outlined text-title-md">arrow_forward</span>
                 </Link>
                 <Link href="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
-                  {t('welcome_touch')}
+                  Get in Touch
                 </Link>
               </div>
             </div>
@@ -130,12 +132,12 @@ export default function HomePage() {
                   </div>
                   <div>
                     <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
-                    <p className="font-body text-body-md text-light-primary font-semibold">{t('trust_label')}</p>
+                    <p className="font-body text-body-md text-light-primary font-semibold">Global Charitable Trust</p>
                   </div>
                   <div className="flex flex-wrap justify-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-primary shadow-sm">{t('welcome_badge1')}</span>
-                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant shadow-sm">{t('welcome_badge2')}</span>
-                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant shadow-sm">{t('welcome_badge3')}</span>
+                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-primary shadow-sm">Est. 2003</span>
+                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant shadow-sm">18+ Chapters</span>
+                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant shadow-sm">15,000+ Members</span>
                   </div>
                 </div>
               </div>
@@ -147,16 +149,18 @@ export default function HomePage() {
         <section className="bg-light-surface-container-low py-section-md">
           <div className="max-w-7xl mx-auto px-page-margin">
             <div className="text-center mb-gutter-xl">
-              <h2 className="font-display text-headline-lg text-light-on-surface">{t('wedo_heading')}</h2>
-              <p className="font-body text-body-lg text-light-on-surface-variant mt-2">{t('wedo_sub')}</p>
+              <h2 className="font-display text-headline-lg text-light-on-surface">What We Do</h2>
+              <p className="font-body text-body-lg text-light-on-surface-variant mt-2">
+                Year-round programs delivering real impact to the community
+              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
               {[
-                { titleKey: 'card_medicine_title', descKey: 'card_medicine_desc', icon: 'medication', href: '/charity-welfare', gradient: 'from-blue-500 to-blue-600' },
-                { titleKey: 'card_emergency_title', descKey: 'card_emergency_desc', icon: 'emergency', href: '/charity-welfare', gradient: 'from-pink-500 to-rose-600' },
-                { titleKey: 'card_education_title', descKey: 'card_education_desc', icon: 'school', href: '/programs-events', gradient: 'from-green-500 to-emerald-600' },
+                { title: 'Free Medicine Program', descKey: 'card_medicine_desc', icon: 'medication', href: '/charity-welfare', gradient: 'from-blue-500 to-blue-600' },
+                { title: 'Emergency Medical Aid', descKey: 'card_emergency_desc', icon: 'emergency', href: '/charity-welfare', gradient: 'from-pink-500 to-rose-600' },
+                { title: 'Educational Scholarships', descKey: 'card_education_desc', icon: 'school', href: '/programs-events', gradient: 'from-green-500 to-emerald-600' },
               ].map((card) => (
-                <div key={card.titleKey}
+                <div key={card.title}
                   className="bg-white rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
                   <div className={`bg-gradient-to-br ${card.gradient} flex items-center justify-center p-6`}>
                     <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
@@ -164,11 +168,12 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                    <h3 className="font-headline text-title-lg text-light-on-surface">{t(card.titleKey)}</h3>
+                    <h3 className="font-headline text-title-lg text-light-on-surface">{card.title}</h3>
+                    {/* ← translated body only */}
                     <p className="font-body text-body-md text-light-on-surface-variant flex-1">{t(card.descKey)}</p>
                     <Link href={card.href}
                       className="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline mt-2">
-                      {t('learn_more')}
+                      Learn more
                       <span className="material-symbols-outlined text-title-md">arrow_forward</span>
                     </Link>
                   </div>
@@ -184,18 +189,19 @@ export default function HomePage() {
             style={{ background: 'linear-gradient(135deg, #006290 0%, #004f74 100%)' }}>
             <h2 className="font-display font-bold text-white"
               style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
-              {t('cta_heading')}
+              Join Our Global Community
             </h2>
+            {/* ← translated body only */}
             <p className="font-body text-body-lg text-white/80 max-w-prose">{t('cta_body')}</p>
             <div className="flex flex-wrap gap-gutter-md justify-center">
               <Link href="/contact"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-light-primary font-label text-label-lg hover:scale-105 transition-all duration-300 shadow-lg">
                 <span className="material-symbols-outlined">person_add</span>
-                {t('cta_involved')}
+                Get Involved
               </Link>
               <Link href="/about"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/40 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
-                {t('cta_learn')}
+                Learn More
               </Link>
             </div>
           </div>

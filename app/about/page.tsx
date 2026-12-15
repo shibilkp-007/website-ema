@@ -9,12 +9,12 @@ export default function AboutPage() {
   const { t } = useLanguage()
 
   const timeline = [
-    { year: '2003', titleKey: 'timeline_2003_title', descKey: 'timeline_2003_desc' },
-    { year: '2007', titleKey: 'timeline_2007_title', descKey: 'timeline_2007_desc' },
-    { year: '2010', titleKey: 'timeline_2010_title', descKey: 'timeline_2010_desc' },
-    { year: '2015', titleKey: 'timeline_2015_title', descKey: 'timeline_2015_desc' },
-    { year: '2020', titleKey: 'timeline_2020_title', descKey: 'timeline_2020_desc' },
-    { year: '2024', titleKey: 'timeline_2024_title', descKey: 'timeline_2024_desc' },
+    { year: '2003', title: 'Foundation', descKey: 'timeline_2003_desc' },
+    { year: '2007', title: 'First GCC Chapter', descKey: 'timeline_2007_desc' },
+    { year: '2010', title: 'Free Medicine Program', descKey: 'timeline_2010_desc' },
+    { year: '2015', title: 'Global Expansion', descKey: 'timeline_2015_desc' },
+    { year: '2020', title: 'COVID Relief', descKey: 'timeline_2020_desc' },
+    { year: '2024', title: '18 Chapters Worldwide', descKey: 'timeline_2024_desc' },
   ]
 
   const chapters = [
@@ -44,23 +44,24 @@ export default function AboutPage() {
             style={{ minHeight: '520px' }}>
             <div className="flex flex-col gap-4 max-w-2xl">
               <span className="font-label text-label-lg text-white/50 uppercase tracking-widest">
-                {t('about_hero_label')}
+                Founded 2003 · Manjeri, Kerala
               </span>
               <h1 className="font-display font-bold text-white leading-none"
                 style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)' }}>
-                {t('about_hero_h1a')}<br />
-                {t('about_hero_h1b')}{' '}
-                <span style={{ color: '#38bdf8' }}>{t('about_hero_h1c')}</span>
+                Our Community<br />
+                Is{' '}
+                <span style={{ color: '#38bdf8' }}>Global.</span>
               </h1>
+              {/* ← translated body only */}
               <p className="font-body text-body-lg text-white/70 max-w-lg">{t('about_hero_body')}</p>
               <div className="flex flex-wrap gap-4 mt-2">
                 <Link href="/contact"
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-white text-light-primary font-label text-label-lg hover:bg-light-primary hover:text-white transition-all duration-300 uppercase tracking-wide">
-                  {t('about_cta_touch')}
+                  Get In Touch
                 </Link>
                 <Link href="/programs-events"
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm border border-white/40 text-white font-label text-label-lg hover:bg-white/10 transition-all duration-300 uppercase tracking-wide">
-                  {t('about_cta_programs')}
+                  Our Programs
                 </Link>
               </div>
             </div>
@@ -78,11 +79,12 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-gutter-md">
               <span className="self-start px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
-                {t('about_founded_badge')}
+                Founded in 2003
               </span>
               <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
-                {t('about_intro_h2')}
+                Bridging Manjerians Across Continents for Good.
               </h2>
+              {/* ← translated body only */}
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose">
                 {t('about_intro_body')}
               </p>
@@ -97,16 +99,17 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global Trust</p>
+                    {/* ← translated body only */}
                     <p className="font-body text-body-md text-light-on-surface-variant">{t('about_trust_sub')}</p>
                   </div>
                   <div className="grid grid-cols-2 gap-4 w-full border-t border-light-outline-variant/30 pt-4">
                     <div className="text-center">
                       <div className="font-display font-bold text-2xl text-light-primary">2003</div>
-                      <div className="font-label text-label-sm text-light-on-surface-variant">{t('about_founded_label')}</div>
+                      <div className="font-label text-label-sm text-light-on-surface-variant">Founded</div>
                     </div>
                     <div className="text-center">
                       <div className="font-display font-bold text-2xl text-light-primary">18+</div>
-                      <div className="font-label text-label-sm text-light-on-surface-variant">{t('about_chapters_label')}</div>
+                      <div className="font-label text-label-sm text-light-on-surface-variant">Chapters</div>
                     </div>
                   </div>
                 </div>
@@ -119,22 +122,23 @@ export default function AboutPage() {
         <section className="bg-light-surface-container-low py-section-md">
           <div className="max-w-7xl mx-auto px-page-margin">
             <h2 className="font-display text-headline-lg text-light-on-surface text-center mb-gutter-xl">
-              {t('about_purpose')}
+              Our Purpose
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
               {[
-                { icon: 'target', titleKey: 'mission_title', descKey: 'mission_desc', gradient: 'from-blue-500 to-blue-700' },
-                { icon: 'visibility', titleKey: 'vision_title', descKey: 'vision_desc', gradient: 'from-purple-500 to-indigo-700' },
+                { icon: 'target', title: 'Our Mission', descKey: 'mission_desc', gradient: 'from-blue-500 to-blue-700' },
+                { icon: 'visibility', title: 'Our Vision', descKey: 'vision_desc', gradient: 'from-purple-500 to-indigo-700' },
               ].map((item) => (
-                <div key={item.titleKey}
+                <div key={item.title}
                   className="bg-white rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
                   <div className={`bg-gradient-to-br ${item.gradient} flex items-center gap-4 p-6`}>
                     <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shrink-0">
                       <span className="material-symbols-outlined text-white text-title-lg">{item.icon}</span>
                     </div>
-                    <h3 className="font-display font-bold text-title-lg text-white">{t(item.titleKey)}</h3>
+                    <h3 className="font-display font-bold text-title-lg text-white">{item.title}</h3>
                   </div>
                   <div className="p-gutter-lg">
+                    {/* ← translated body only */}
                     <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">{t(item.descKey)}</p>
                   </div>
                 </div>
@@ -146,7 +150,7 @@ export default function AboutPage() {
         {/* ── GLOBAL PRESENCE ── */}
         <section className="max-w-7xl mx-auto px-page-margin py-section-md">
           <h2 className="font-display text-headline-lg text-light-on-surface mb-gutter-lg text-center">
-            {t('global_presence')}
+            Our Global Presence
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
             {chapters.map((chapter) => (
@@ -159,7 +163,7 @@ export default function AboutPage() {
                   <h3 className="font-headline text-title-md text-light-on-surface">{chapter.region}</h3>
                   <p className="font-body text-body-md text-light-on-surface-variant text-sm">{chapter.countries}</p>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm w-fit mt-1">
-                    {chapter.members} {t('members_label')}
+                    {chapter.members} members
                   </span>
                 </div>
               </div>
@@ -172,7 +176,7 @@ export default function AboutPage() {
           style={{ background: 'linear-gradient(135deg, #0a1628 0%, #0d2240 60%, #0a3352 100%)' }}>
           <div className="max-w-7xl mx-auto px-page-margin">
             <h2 className="font-display text-headline-lg text-white text-center mb-gutter-xl">
-              {t('our_journey')}
+              Our Journey
             </h2>
             <div className="relative">
               <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-white/20 hidden md:block" />
@@ -182,7 +186,8 @@ export default function AboutPage() {
                     className={`relative flex flex-col md:flex-row items-center gap-6 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                     <div className="md:w-5/12 bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex flex-col gap-2 hover:bg-white/15 transition-colors">
                       <span className="font-mono text-mono-sm text-[#38bdf8]">{event.year}</span>
-                      <h3 className="font-headline text-title-md text-white">{t(event.titleKey)}</h3>
+                      <h3 className="font-headline text-title-md text-white">{event.title}</h3>
+                      {/* ← translated body only */}
                       <p className="font-body text-body-md text-white/60">{t(event.descKey)}</p>
                     </div>
                     <div className="hidden md:flex md:w-2/12 justify-center">

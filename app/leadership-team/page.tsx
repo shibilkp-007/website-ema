@@ -117,11 +117,12 @@ export default function LeadershipPage() {
         {/* Page Header */}
         <section className="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
           <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
-            {t('leadership_badge')}
+            Central Committee · 2025–2027
           </span>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-sm">
-            {t('leadership_h1')}
+            Leadership &amp; Team
           </h1>
+          {/* ← translated body only */}
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-gutter-sm">
             {t('leadership_body')}
           </p>
