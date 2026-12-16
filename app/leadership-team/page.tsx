@@ -6,7 +6,62 @@ import LeaderCard from '../components/LeaderCard'
 import { useLanguage } from '../context/LanguageContext'
 
 // ── Section 1: EMA Manjeri Global Club ───────────────────────────────────────
-const globalClubMembers: { title: string; name: string; desc: string; img: string }[] = []
+const globalClubMembers = [
+  {
+    title: 'President',
+    name: 'Suresh Chundayil',
+    desc: 'Leads the EMA Manjeri Global Club and drives community engagement.',
+    img: '/Suresh chundayil.jpeg',
+  },
+  {
+    title: 'Vice President',
+    name: 'Faizal Avunhippurath',
+    desc: 'Supports the President and represents the club at key engagements.',
+    img: '/Faizal Avunhippurath.jpeg',
+  },
+  {
+    title: 'Secretary',
+    name: 'Saleem Kalathingal',
+    desc: 'Handles official correspondence and maintains club documentation.',
+    img: '/Saleem Kalathingal.jpeg',
+  },
+  {
+    title: 'Joint Secretary',
+    name: 'Shoukath Ali',
+    desc: 'Assists the Secretary in administrative coordination and communications.',
+    img: '/Shoukath Ali.jpeg',
+  },
+  {
+    title: 'Treasurer',
+    name: 'Shabeer Pappini',
+    desc: 'Oversees financial management and club fund disbursement.',
+    img: '/shabeer-pappini.jpg.png.png',
+  },
+  {
+    title: 'Executive Member',
+    name: 'Shabeer PM',
+    desc: 'Supports inter-chapter coordination and community welfare initiatives.',
+    img: '/shabeer-pm.jpg.png',
+  },
+  {
+    title: 'Executive Member',
+    name: 'Shabeed CM',
+    desc: 'Contributes to community activities and club operations.',
+    img: '/Shabeed CM.jpeg',
+  },
+  {
+    title: 'Executive Member',
+    name: 'Musthafa K',
+    desc: 'Contributes to community activities and club operations.',
+    img: '/Musthafa. K.jpeg',
+  },
+  {
+    title: 'Executive Member',
+    name: 'Rijas',
+    desc: 'Contributes to community activities and club operations.',
+    img: '/Rijas.jpeg',
+  },
+]
 
 // ── Section 2: EMA Manjeri Global Trust ──────────────────────────────────────
 const trustMembers = [
@@ -125,7 +180,7 @@ const sections = [
     gradient: 'from-[#2d6a4f] to-[#40916c]',
     members: globalClubMembers,
     cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
-    placeholder: 'Members will be announced soon.',
+    placeholder: null,
   },
   {
     id: 'trust',
@@ -169,7 +224,7 @@ export default function LeadershipPage() {
   const { t } = useLanguage()
   // Open the Trust and Dubai sections by default; others closed
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    club: false,
+    club: true,
     trust: true,
     dubai: true,
     advisories: false,

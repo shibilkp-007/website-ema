@@ -26,8 +26,8 @@ export default function LeaderCard({ title, name, desc, img }: LeaderCardProps) 
         <img
           src={img}
           alt={`Portrait of ${name}`}
-          className="w-full object-cover object-top"
-          style={{ height: '180px' }}
+          className="w-full object-cover"
+          style={{ height: '240px', objectPosition: 'center 15%' }}
           onError={(e) => {
             const target = e.target as HTMLImageElement
             target.style.display = 'none'
@@ -40,7 +40,7 @@ export default function LeaderCard({ title, name, desc, img }: LeaderCardProps) 
       {/* Initials avatar fallback */}
       <div
         className="w-full bg-light-primary-container items-center justify-center"
-        style={{ display: img ? 'none' : 'flex', height: '180px' }}
+        style={{ display: img ? 'none' : 'flex', height: '240px' }}
         aria-hidden="true"
       >
         <span className="font-display font-bold text-5xl text-light-primary select-none">
