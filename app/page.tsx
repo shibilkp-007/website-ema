@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { useLanguage } from './context/LanguageContext'
 
 export default function HomePage() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
   const pillars = [
     {
@@ -91,8 +91,12 @@ export default function HomePage() {
               </p>
               <h1 className="font-display font-bold text-white leading-tight"
                 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}>
-                Connecting the World.<br />
-                <span className="text-[#7dd3fc]">Empowering Manjeri.</span>
+                {lang === 'ml' ? (
+                  'ആഗോള മഞ്ചേരി പ്രവാസികൾ ഇനി ഒരു കുടക്കീഴിൽ'
+                ) : (
+                  <>Connecting the World.<br />
+                  <span className="text-[#7dd3fc]">Empowering Manjeri.</span></>
+                )}
               </h1>
               <p className="font-body text-body-lg text-white/80 max-w-2xl mx-auto italic">
                 "Our Roots are in Manjeri. Our Reach is Global."
