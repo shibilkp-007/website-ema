@@ -78,9 +78,9 @@ export default function HomePage() {
               <div className="absolute w-40 h-40 rounded-full bg-white/20 blur-2xl" />
               <div className="absolute w-28 h-28 rounded-full border border-white/20 animate-ping"
                 style={{ animationDuration: '3s' }} />
-              <div className="relative w-28 h-28 rounded-2xl bg-white shadow-2xl flex items-center justify-center overflow-hidden">
+              <div className="relative w-36 h-36 rounded-2xl bg-white shadow-2xl flex items-center justify-center overflow-hidden">
                 <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global Arts & Sports Club"
-                  width={112} height={112} className="object-contain w-full h-full" priority />
+                  width={144} height={144} className="object-contain w-full h-full" priority />
               </div>
             </div>
 
@@ -109,11 +109,12 @@ export default function HomePage() {
                 <span className="material-symbols-outlined text-title-lg">explore</span>
                 Discover EMA
               </Link>
-              <Link href="/contact"
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
+                target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/50 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
                 <span className="material-symbols-outlined text-title-lg">person_add</span>
                 Join the Community
-              </Link>
+              </a>
             </div>
 
             {/* Stats */}
@@ -173,8 +174,8 @@ export default function HomePage() {
                 style={{ background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 60%, #f0e8ff 100%)', minHeight: '300px' }}>
                 <div className="absolute top-[-30px] right-[-30px] w-40 h-40 rounded-full bg-light-primary/10 blur-2xl" />
                 <div className="relative z-10 flex flex-col items-center justify-center gap-4 py-10 px-6 text-center">
-                  <div className="w-28 h-28 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
-                    <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global" width={112} height={112} className="object-contain w-full h-full" />
+                  <div className="w-36 h-36 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
+                    <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global" width={144} height={144} className="object-contain w-full h-full" />
                   </div>
                   <div>
                     <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
@@ -195,7 +196,7 @@ export default function HomePage() {
         <section className="bg-light-surface-container-low py-section-md">
           <div className="max-w-7xl mx-auto px-page-margin">
             <div className="text-center mb-gutter-xl">
-              <h2 className="font-display text-headline-lg text-light-on-surface">What EMA Offers</h2>
+              <h2 className="font-display text-headline-lg text-light-on-surface">Our Objectives</h2>
               <p className="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-2xl mx-auto">
                 Connect the world with Manjeri. Bring the world's opportunities to Manjeri.
               </p>
@@ -270,10 +271,11 @@ export default function HomePage() {
                 <span className="material-symbols-outlined">groups</span>
                 Our Programs
               </Link>
-              <Link href="/contact"
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
+                target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/40 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
                 Join EMA
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -330,11 +332,12 @@ export default function HomePage() {
               Beyond Borders, Together.
             </p>
             <div className="flex flex-wrap gap-gutter-md justify-center">
-              <Link href="/contact"
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
+                target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-light-primary font-label text-label-lg hover:scale-105 transition-all duration-300 shadow-lg">
                 <span className="material-symbols-outlined">person_add</span>
                 Get Involved
-              </Link>
+              </a>
               <Link href="/about"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/40 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
                 Learn More

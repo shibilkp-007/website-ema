@@ -157,21 +157,25 @@ export default function AboutPage() {
                 style={{ background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 60%, #f0e8ff 100%)' }}>
                 <div className="absolute top-[-30px] right-[-30px] w-40 h-40 rounded-full bg-light-primary/10 blur-2xl" />
                 <div className="relative z-10 flex flex-col items-center justify-center gap-4 py-10 px-6 text-center">
-                  <div className="w-28 h-28 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
-                    <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global Arts & Sports Club" width={112} height={112} className="object-contain w-full h-full" />
+                  <div className="w-36 h-36 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
+                    <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global Arts & Sports Club" width={144} height={144} className="object-contain w-full h-full" />
                   </div>
                   <div>
                     <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
-                    <p className="font-body text-body-md text-light-on-surface-variant">{t('about_trust_sub')}</p>
+                    <p className="font-body text-body-sm text-light-on-surface-variant">Established in 2003 · Formally Founded in 2017 · Registered in 2025</p>
                   </div>
-                  <div className="grid grid-cols-2 gap-4 w-full border-t border-light-outline-variant/30 pt-4">
+                  <div className="grid grid-cols-3 gap-3 w-full border-t border-light-outline-variant/30 pt-4">
                     <div className="text-center">
-                      <div className="font-display font-bold text-2xl text-light-primary">2017</div>
-                      <div className="font-label text-label-sm text-light-on-surface-variant">Trust Formed</div>
+                      <div className="font-display font-bold text-xl text-light-primary">2003</div>
+                      <div className="font-label text-label-sm text-light-on-surface-variant">Club Started</div>
                     </div>
                     <div className="text-center">
-                      <div className="font-display font-bold text-2xl text-light-primary">2025</div>
-                      <div className="font-label text-label-sm text-light-on-surface-variant">Club Registered</div>
+                      <div className="font-display font-bold text-xl text-light-primary">2017</div>
+                      <div className="font-label text-label-sm text-light-on-surface-variant">Officially Founded</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="font-display font-bold text-xl text-light-primary">2025</div>
+                      <div className="font-label text-label-sm text-light-on-surface-variant">Officially Registered</div>
                     </div>
                   </div>
                 </div>

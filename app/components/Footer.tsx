@@ -13,12 +13,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-page-margin py-section-md grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <div className="md:col-span-5 flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
-            <div className="w-11 h-11 rounded-lg bg-white shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-14 h-14 rounded-lg bg-white shadow-sm flex items-center justify-center overflow-hidden shrink-0">
               <Image
                 src="/ema-arts-sports-logo.jpeg"
                 alt="EMA Manjeri Global Arts & Sports Club Logo"
-                width={44}
-                height={44}
+                width={56}
+                height={56}
                 className="object-contain w-full h-full"
               />
             </div>

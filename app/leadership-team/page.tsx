@@ -1,12 +1,15 @@
 'use client'
+import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import LeaderCard from '../components/LeaderCard'
 import { useLanguage } from '../context/LanguageContext'
 
+// ── Section 1: EMA Manjeri Global Club ───────────────────────────────────────
+const globalClubMembers: { title: string; name: string; desc: string; img: string }[] = []
 
-// ── Section 1: EMA Manjeri Global Trust ──────────────────────────────────────
-const imaTrustMembers = [
+// ── Section 2: EMA Manjeri Global Trust ──────────────────────────────────────
+const trustMembers = [
   {
     title: 'Chairman',
     name: 'Mohamed Hussain KN',
@@ -20,9 +23,9 @@ const imaTrustMembers = [
     img: '/shaji-kizhakathra.jpg.png.jpeg',
   },
   {
-    title: 'General Secretary',
+    title: 'Vice Chairman',
     name: 'Faisal Babu',
-    desc: 'Manages administrative operations, chapter communications, and member registry.',
+    desc: 'Supports the Chairman in governance and represents the trust at key engagements.',
     img: '/faisal-babu.jpg.jpeg',
   },
   {
@@ -33,13 +36,19 @@ const imaTrustMembers = [
   },
 ]
 
-// ── Section 2: EMA Central Committee Dubai ───────────────────────────────────
-const imaDubaiMembers = [
+// ── Section 3: EMA Central Committee Dubai ───────────────────────────────────
+const dubaiMembers = [
   {
     title: 'President',
     name: 'Shameem K P',
     desc: 'Leads global chapter coordination and oversees trust governance.',
     img: '/shameem-kp.jpg.jpeg',
+  },
+  {
+    title: 'General Secretary',
+    name: 'Faisal Babu',
+    desc: 'Manages administrative operations, chapter communications, and member registry.',
+    img: '/faisal-babu.jpg.jpeg',
   },
   {
     title: 'Working President',
@@ -103,13 +112,79 @@ const imaDubaiMembers = [
   },
 ]
 
+// ── Section 4 & 5: Advisories & Patrons (empty — to be filled) ───────────────
+const advisoryMembers: { title: string; name: string; desc: string; img: string }[] = []
+const patronMembers: { title: string; name: string; desc: string; img: string }[] = []
+
+// ── Section config ────────────────────────────────────────────────────────────
+const sections = [
+  {
+    id: 'club',
+    label: 'Section 01',
+    title: 'EMA Manjeri Global Club',
+    gradient: 'from-[#2d6a4f] to-[#40916c]',
+    members: globalClubMembers,
+    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5',
+    placeholder: 'Members will be announced soon.',
+  },
+  {
+    id: 'trust',
+    label: 'Section 02',
+    title: 'EMA Manjeri Global Trust',
+    gradient: 'from-light-primary to-[#1a56a0]',
+    members: trustMembers,
+    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+    placeholder: null,
+  },
+  {
+    id: 'dubai',
+    label: 'Section 03',
+    title: 'EMA Central Committee Dubai',
+    gradient: 'from-[#0f4c8a] to-[#1a7abf]',
+    members: dubaiMembers,
+    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5',
+    placeholder: null,
+  },
+  {
+    id: 'advisories',
+    label: 'Section 04',
+    title: 'EMA Manjeri Global Advisories',
+    gradient: 'from-[#7b2d8b] to-[#a855c8]',
+    members: advisoryMembers,
+    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+    placeholder: 'Advisory members will be announced soon.',
+  },
+  {
+    id: 'patrons',
+    label: 'Section 05',
+    title: 'EMA Manjeri Global Patrons',
+    gradient: 'from-[#b45309] to-[#d97706]',
+    members: patronMembers,
+    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+    placeholder: 'Patron members will be announced soon.',
+  },
+]
+
 export default function LeadershipPage() {
   const { t } = useLanguage()
+  // Open the Trust and Dubai sections by default; others closed
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    club: false,
+    trust: true,
+    dubai: true,
+    advisories: false,
+    patrons: false,
+  })
+
+  function toggle(id: string) {
+    setOpenSections((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-prism-amber/15 blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-prism-blue/15 blur-3xl"></div>
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-prism-amber/15 blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-prism-blue/15 blur-3xl" />
       </div>
       <Navbar />
       <main className="flex-1">
@@ -122,67 +197,83 @@ export default function LeadershipPage() {
           <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-sm">
             Leadership &amp; Team
           </h1>
-          {/* ← translated body only */}
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-gutter-sm">
             {t('leadership_body')}
           </p>
         </section>
 
-        {/* ── Section 1: EMA Manjeri Global Trust ── */}
-        <section className="max-w-7xl mx-auto px-page-margin pb-section-md">
-          <div className="mb-gutter-xl rounded-2xl overflow-hidden shadow-md">
-            <div className="bg-gradient-to-r from-light-primary to-[#1a56a0] px-8 py-6 flex items-center gap-4">
-              <div className="w-1 self-stretch rounded-full bg-white/50" />
-              <div>
-                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">{t('section_01')}</p>
-                <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
-                  EMA Manjeri Global Trust
-                </h2>
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-gutter-lg">
-            {imaTrustMembers.map((member) => (
-              <LeaderCard key={member.name} {...member} />
-            ))}
-          </div>
-        </section>
+        {/* ── Accordion Sections ── */}
+        <section className="max-w-7xl mx-auto px-page-margin pb-section-lg flex flex-col gap-4">
+          {sections.map((sec) => {
+            const isOpen = openSections[sec.id]
+            return (
+              <div key={sec.id} className="rounded-2xl overflow-hidden shadow-md border border-light-outline-variant/30">
 
-        {/* ── Section 2: EMA Central Committee Dubai ── */}
-        <section className="max-w-7xl mx-auto px-page-margin pb-section-md">
-          <div className="mb-gutter-xl rounded-2xl overflow-hidden shadow-md">
-            <div className="bg-gradient-to-r from-[#0f4c8a] to-[#1a7abf] px-8 py-6 flex items-center gap-4">
-              <div className="w-1 self-stretch rounded-full bg-white/50" />
-              <div>
-                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">{t('section_02')}</p>
-                <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
-                  EMA Central Committee Dubai
-                </h2>
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-gutter-lg">
-            {imaDubaiMembers.map((member) => (
-              <LeaderCard key={member.name} {...member} />
-            ))}
-          </div>
-        </section>
+                {/* ── Accordion Button ── */}
+                <button
+                  type="button"
+                  onClick={() => toggle(sec.id)}
+                  aria-expanded={isOpen}
+                  className={`w-full bg-gradient-to-r ${sec.gradient} px-8 py-5 flex items-center justify-between gap-4 cursor-pointer select-none`}
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-1 self-stretch rounded-full bg-white/50 min-h-[2.5rem]" />
+                    <div className="text-left">
+                      <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-0.5">
+                        {sec.label}
+                      </p>
+                      <h2
+                        className="font-display font-bold text-white leading-tight"
+                        style={{ fontSize: 'clamp(1.25rem, 2.5vw, 2rem)' }}
+                      >
+                        {sec.title}
+                      </h2>
+                    </div>
+                  </div>
 
-        {/* ── Section 3: EMA Global Club ── */}
-        <section className="max-w-7xl mx-auto px-page-margin pb-section-lg">
-          <div className="mb-gutter-xl rounded-2xl overflow-hidden shadow-md">
-            <div className="bg-gradient-to-r from-[#2d6a4f] to-[#40916c] px-8 py-6 flex items-center gap-4">
-              <div className="w-1 self-stretch rounded-full bg-white/50" />
-              <div>
-                <p className="font-label text-label-sm text-white/70 uppercase tracking-widest mb-1">{t('section_03')}</p>
-                <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
-                  EMA Global Club
-                </h2>
+                  {/* Arrow icon */}
+                  <div className={`flex items-center gap-2 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : 'rotate-0'}`}>
+                    <span className="text-white font-label text-label-sm hidden sm:block">
+                      {isOpen ? 'Collapse' : 'Expand'}
+                    </span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="white"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                {/* ── Accordion Body ── */}
+                {isOpen && (
+                  <div className="bg-light-surface-container-lowest/60 px-8 py-8">
+                    {sec.members.length === 0 ? (
+                      <div className="flex flex-col items-center justify-center py-12 gap-3">
+                        <span className="material-symbols-outlined text-5xl text-light-on-surface-variant/40">group</span>
+                        <p className="font-body text-body-lg text-light-on-surface-variant text-center">
+                          {sec.placeholder}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className={`grid ${sec.cols} gap-gutter-lg`}>
+                        {sec.members.map((member, i) => (
+                          <LeaderCard key={`${member.name}-${i}`} {...member} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            </div>
-          </div>
-          {/* Members will be added here */}
-          <div className="h-32" />
+            )
+          })}
         </section>
 
       </main>
