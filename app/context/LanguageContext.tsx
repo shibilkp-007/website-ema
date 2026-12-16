@@ -39,7 +39,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
 const en: Record<string, string> = {
   // ── Home page ──
-  hero_body: 'EMA Manjeri Global unites expatriates from Manjeri across 18 international chapters — delivering free medicine, emergency medical aid, and community welfare back home.',
+  hero_body: 'For the past 24 years, EMA Manjeri Global has earned the love and trust of the people through its dedicated service. Bringing together the people of Manjeri and its 18 neighbouring Panchayats, along with those from this region living abroad, EMA is moving forward with a shared vision of holistic development.\n\nWe warmly invite you to be a part of this journey.',
+  hero_body_p1: 'For the past 24 years, EMA Manjeri Global has earned the love and trust of the people through its dedicated service. Bringing together the people of Manjeri and its 18 neighbouring Panchayats, along with those from this region living abroad, EMA is moving forward with a shared vision of holistic development.',
+  hero_body_p2: 'We warmly invite you to be a part of this journey.',
   welcome_body: 'We are a registered charitable trust connecting the Manjeri diaspora worldwide. Through our 18 global chapters, we fund free medicine programs, emergency medical relief, educational scholarships, and housing assistance for underprivileged families back home in Manjeri, Kerala.',
   cta_body: 'Are you from Manjeri? Connect with thousands of Manjerians worldwide and contribute to community welfare.',
   card_medicine_desc: 'Monthly free medicine distribution for underprivileged families in Manjeri region through our welfare fund.',
@@ -92,7 +94,9 @@ const en: Record<string, string> = {
 
 const ml: Record<string, string> = {
   // ── Home page ──
-  hero_body: 'EMA മഞ്ചേരി ഗ്ലോബൽ 18 അന്തർദ്ദേശീയ ചാപ്റ്ററുകളിലൂടെ മഞ്ചേരിക്കാരെ ഒന്നിപ്പിക്കുന്നു — സൗജന്യ മരുന്ന്, അടിയന്തര വൈദ്യസഹായം, സമൂഹ ക്ഷേമം എന്നിവ നൽകുന്നു.',
+  hero_body: 'കഴിഞ്ഞ 24 വർഷമായി നാട്ടുകാരുടെ സ്നേഹവും വിശ്വാസവും നേടിയെടുത്ത ഇമ മഞ്ചേരി ഗ്ലോബൽ, മഞ്ചേരിയിലെയും സമീപത്തെ 18 പഞ്ചായത്തുകളിലെയും ജനങ്ങളെയും ഈ പ്രദേശത്തുനിന്ന് ലോകത്തിന്റെ വിവിധ ഭാഗങ്ങളിലേക്ക് പ്രവാസം ചെയ്തവരെയും ഒരു കുടക്കീഴിൽ അണിനിരത്തി നാടിന്റെ സമഗ്രവികസനത്തിനായി മുന്നേറുന്നു.\n\nഈ കൂട്ടായ്മയുടെ ഭാഗമാകാൻ താങ്കളെയും സ്നേഹപൂർവം ക്ഷണിക്കുന്നു.',
+  hero_body_p1: 'കഴിഞ്ഞ 24 വർഷമായി നാട്ടുകാരുടെ സ്നേഹവും വിശ്വാസവും നേടിയെടുത്ത ഇമ മഞ്ചേരി ഗ്ലോബൽ, മഞ്ചേരിയിലെയും സമീപത്തെ 18 പഞ്ചായത്തുകളിലെയും ജനങ്ങളെയും ഈ പ്രദേശത്തുനിന്ന് ലോകത്തിന്റെ വിവിധ ഭാഗങ്ങളിലേക്ക് പ്രവാസം ചെയ്തവരെയും ഒരു കുടക്കീഴിൽ അണിനിരത്തി നാടിന്റെ സമഗ്രവികസനത്തിനായി മുന്നേറുന്നു.',
+  hero_body_p2: 'ഈ കൂട്ടായ്മയുടെ ഭാഗമാകാൻ താങ്കളെയും സ്നേഹപൂർവം ക്ഷണിക്കുന്നു.',
   welcome_body: 'ഞങ്ങൾ ലോകമെങ്ങുമുള്ള മഞ്ചേരി പ്രവാസ സമൂഹത്തെ ബന്ധിപ്പിക്കുന്ന ഒരു രജിസ്റ്റർ ചെയ്ത ചാരിറ്റബിൾ ട്രസ്റ്റ് ആണ്. 18 ആഗോള ചാപ്റ്ററുകളിലൂടെ, സൗജന്യ മരുന്ന് പരിപാടികൾ, അടിയന്തര വൈദ്യ സഹായം, വിദ്യാഭ്യാസ സ്കോളർഷിപ്പുകൾ, ഭവന സഹായം എന്നിവ ഞങ്ങൾ നൽകുന്നു.',
   cta_body: 'നിങ്ങൾ മഞ്ചേരിക്കാരനാണോ? ലോകമെങ്ങുമുള്ള ആയിരക്കണക്കിന് മഞ്ചേരിക്കാരുമായി ബന്ധപ്പെടുകയും സമൂഹ ക്ഷേമത്തിന് സംഭാവന ചെയ്യുകയും ചെയ്യുക.',
   card_medicine_desc: 'ക്ഷേമ ഫണ്ടിലൂടെ മഞ്ചേരി മേഖലയിലെ ദരിദ്ര കുടുംബങ്ങൾക്ക് മാസംതോറും സൗജന്യ മരുന്ന് വിതരണം.',

@@ -102,7 +102,10 @@ export default function HomePage() {
                 "Our Roots are in Manjeri. Our Reach is Global."
               </p>
               <p className="font-body text-body-lg text-white/75 max-w-xl mx-auto">
-                {t('hero_body')}
+                {t('hero_body_p1')}
+              </p>
+              <p className="font-body text-body-lg text-white/90 max-w-xl mx-auto italic">
+                {t('hero_body_p2')}
               </p>
             </div>
 
