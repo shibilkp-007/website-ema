@@ -146,11 +146,7 @@ export default function AboutPage() {
               <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
                 EMA's new vision is to unite people from Manjeri living around the world, create new opportunities for the younger generation, support local enterprises, encourage arts, sports and cultural activities, and contribute to the development of Manjeri and its surrounding areas.
               </p>
-              <div className="bg-light-primary-container/40 rounded-xl p-4 border-l-4 border-light-primary">
-                <p className="font-body text-body-md text-light-on-surface italic">
-                  "The proposed website should not be designed merely as an organisational introduction page. It should become an active digital community platform where people can find one another, connect, share knowledge, create opportunities and participate in the growth of the community."
-                </p>
-              </div>
+
             </div>
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden shadow-xl"

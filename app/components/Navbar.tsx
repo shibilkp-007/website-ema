@@ -8,6 +8,7 @@ import { useLanguage } from '../context/LanguageContext'
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/programs-events', label: 'Programs & Events' },
   { href: '/members-directory', label: 'Members Directory' },
   { href: '/leadership-team', label: 'Leadership Team' },

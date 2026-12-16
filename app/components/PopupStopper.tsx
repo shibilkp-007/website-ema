@@ -10,9 +10,15 @@ export default function PopupStopper() {
     // Lock background scroll
     document.body.style.overflow = 'hidden'
     document.documentElement.style.overflow = 'hidden'
+    // Allow closing with the Escape key
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') close()
+    }
+    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
       document.documentElement.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
     }
   }, [])
 
@@ -25,29 +31,29 @@ export default function PopupStopper() {
   if (!visible) return null
 
   return (
-    /* ── Full-screen backdrop ── */
+    /* ── Full-screen backdrop: site stays visible through a light dark veil ── */
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Welcome popup"
-      className="fixed inset-0 z-[9999] flex items-center justify-center"
-      style={{ backgroundColor: 'rgba(0, 0, 0, 0.90)' }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center px-4 py-6"
+      style={{ backgroundColor: 'rgba(0, 0, 0, 0.45)' }}
       onClick={close}
     >
       {/* ── Popup card ── */}
       <div
-        className="relative mx-4 rounded-2xl overflow-hidden shadow-2xl"
+        className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/10"
         style={{
           width: '100%',
-          maxWidth: '480px',
-          maxHeight: '92vh',
+          maxWidth: '440px',
+          maxHeight: '88vh',
           display: 'flex',
           flexDirection: 'column',
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Popup image — scrollable if too tall on small phones */}
-        <div className="overflow-y-auto">
+        <div className="overflow-y-auto overscroll-contain">
           <Image
             src="/Mailchimp screen stopper.jpeg"
             alt="EMA Manjeri Global — Welcome"
@@ -58,22 +64,22 @@ export default function PopupStopper() {
           />
         </div>
 
-        {/* ── Close button — fixed top-right, always visible ── */}
+        {/* ── Close button — pinned to the card's top-right corner ── */}
         <button
           onClick={close}
           aria-label="Close popup"
-          className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xl hover:bg-gray-100 active:scale-95 transition-all duration-150 group"
+          className="absolute top-3 right-3 flex items-center gap-1.5 pl-2.5 pr-3 py-2 rounded-full bg-white/95 shadow-lg ring-1 ring-black/5 hover:bg-white active:scale-95 transition-all duration-150 cursor-pointer"
           style={{ zIndex: 10 }}
         >
           {/* X icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#111111"
-            strokeWidth="3"
+            strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           >

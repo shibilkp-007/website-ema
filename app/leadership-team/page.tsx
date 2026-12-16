@@ -194,8 +194,8 @@ const sections = [
   {
     id: 'dubai',
     label: 'Section 03',
-    title: 'EMA Central Committee Dubai',
-    gradient: 'from-[#0f4c8a] to-[#1a7abf]',
+    title: 'EMA Manjeri Global Central Committee Dubai',
+    gradient: 'from-[#be185d] to-[#ec4899]',
     members: dubaiMembers,
     cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
     placeholder: null,
@@ -222,11 +222,11 @@ const sections = [
 
 export default function LeadershipPage() {
   const { t } = useLanguage()
-  // Open the Trust and Dubai sections by default; others closed
+  // All sections collapsed by default — user expands individually
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    club: true,
-    trust: true,
-    dubai: true,
+    club: false,
+    trust: false,
+    dubai: false,
     advisories: false,
     patrons: false,
   })
