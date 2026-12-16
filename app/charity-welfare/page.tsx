@@ -10,28 +10,52 @@ export default function CharityWelfarePage() {
 
   const programs = [
     {
-      title: 'Free Medicine Program', icon: 'medication',
-      color: 'bg-prism-blue/10', iconColor: 'text-prism-blue',
+      title: 'Free Medicine Program',
+      icon: 'medication',
+      color: 'bg-prism-blue/10',
+      iconColor: 'text-prism-blue',
       descKey: 'prog_medicine_desc',
       stats: [{ label: 'Families Served/Month', value: '500+' }, { label: 'Since', value: '2010' }],
     },
     {
-      title: 'Emergency Medical Aid', icon: 'emergency',
-      color: 'bg-prism-magenta/10', iconColor: 'text-prism-magenta',
+      title: 'Emergency Medical Aid',
+      icon: 'emergency',
+      color: 'bg-prism-magenta/10',
+      iconColor: 'text-prism-magenta',
       descKey: 'prog_emergency_desc',
       stats: [{ label: 'Cases Supported', value: '200+/yr' }, { label: 'Max Aid', value: '₹50,000' }],
     },
     {
-      title: 'Educational Scholarships', icon: 'school',
-      color: 'bg-prism-green/10', iconColor: 'text-prism-green',
+      title: 'Educational Scholarships',
+      icon: 'school',
+      color: 'bg-prism-green/10',
+      iconColor: 'text-prism-green',
       descKey: 'prog_edu_desc',
       stats: [{ label: 'Scholarships/Year', value: '50+' }, { label: 'Total Disbursed', value: '₹25L+' }],
     },
     {
-      title: 'Housing Assistance', icon: 'home_work',
-      color: 'bg-prism-amber/10', iconColor: 'text-prism-amber',
+      title: 'Housing Assistance',
+      icon: 'home_work',
+      color: 'bg-prism-amber/10',
+      iconColor: 'text-prism-amber',
       descKey: 'prog_housing_desc',
       stats: [{ label: 'Homes Built', value: '30+' }, { label: 'Renovations', value: '100+' }],
+    },
+    {
+      title: 'Expatriate Welfare',
+      icon: 'flight',
+      color: 'bg-prism-violet/10',
+      iconColor: 'text-prism-violet',
+      descKey: 'prog_emergency_desc',
+      stats: [{ label: 'People Supported', value: '100+/yr' }, { label: 'Rehabilitation', value: 'Yes' }],
+    },
+    {
+      title: 'Disaster Relief',
+      icon: 'volunteer_activism',
+      color: 'bg-prism-coral/10',
+      iconColor: 'text-prism-coral',
+      descKey: 'prog_medicine_desc',
+      stats: [{ label: 'Relief Operations', value: '10+' }, { label: 'Aid Since', value: '2004' }],
     },
   ]
 
@@ -43,19 +67,22 @@ export default function CharityWelfarePage() {
       </div>
       <Navbar />
       <main className="flex-1">
+
         {/* Hero */}
         <section className="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-section-md">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-gutter-md">
               <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                Welfare &amp; Relief Programs
+                Community Care
               </span>
               <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
                 Charity &amp; Community Welfare
               </h1>
-              {/* ← translated body only */}
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose">
                 {t('charity_body')}
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                Standing by the community has historically been one of EMA's most important characteristics. The organisation's earlier charitable activities demonstrate the strength of a connected community.
               </p>
               <div className="flex flex-wrap gap-gutter-md">
                 <Link href="/contact" className="inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity shadow-md">
@@ -81,8 +108,35 @@ export default function CharityWelfarePage() {
           </div>
         </section>
 
+        {/* Areas of Activity */}
+        <section className="bg-light-surface-container-low py-section-md">
+          <div className="max-w-7xl mx-auto px-page-margin">
+            <h2 className="font-display text-headline-lg text-light-on-surface mb-gutter-sm">Areas of Activity</h2>
+            <p className="font-body text-body-lg text-light-on-surface-variant mb-gutter-xl max-w-prose">
+              A strong community is one that stands by its members when they need support.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              {[
+                { icon: 'local_hospital', label: 'Medical Assistance' },
+                { icon: 'school', label: 'Educational Support' },
+                { icon: 'thunderstorm', label: 'Disaster Relief' },
+                { icon: 'family_restroom', label: 'Financially Disadvantaged Families' },
+                { icon: 'flight', label: 'Expatriate Welfare' },
+                { icon: 'work_off', label: 'Job Loss Support' },
+                { icon: 'healing', label: 'Rehabilitation' },
+                { icon: 'handshake', label: 'Volunteering Activities' },
+              ].map((a) => (
+                <div key={a.label} className="bg-white rounded-xl shadow-sm p-4 flex flex-col items-center gap-2 text-center hover:shadow-md transition-shadow">
+                  <span className="material-symbols-outlined text-light-primary text-2xl">{a.icon}</span>
+                  <span className="font-label text-label-sm text-light-on-surface">{a.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Programs */}
-        <section className="max-w-7xl mx-auto px-page-margin pb-section-md">
+        <section className="max-w-7xl mx-auto px-page-margin py-section-md">
           <h2 className="font-display text-headline-lg text-light-on-surface mb-gutter-lg">Our Welfare Programs</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
             {programs.map((program) => (
@@ -91,7 +145,6 @@ export default function CharityWelfarePage() {
                   <span className={`material-symbols-outlined text-headline-md ${program.iconColor}`}>{program.icon}</span>
                 </div>
                 <h3 className="font-headline text-title-lg text-light-on-surface">{program.title}</h3>
-                {/* ← translated body only */}
                 <p className="font-body text-body-md text-light-on-surface-variant">{t(program.descKey)}</p>
                 <div className="grid grid-cols-2 gap-gutter-md border-t border-light-outline-variant/40 pt-gutter-md">
                   {program.stats.map((s) => (
@@ -112,7 +165,7 @@ export default function CharityWelfarePage() {
             {[
               { value: '₹1Cr+', label: 'Total Aid Distributed' },
               { value: '10,000+', label: 'Beneficiaries' },
-              { value: '20+', label: 'Years Active' },
+              { value: '23+', label: 'Years Active' },
               { value: '18+', label: 'Contributing Chapters' },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-gutter-xs">

@@ -48,16 +48,16 @@ const en: Record<string, string> = {
 
   // ── About page ──
   about_hero_body: 'EMA Manjeri Global Trust connects Manjerians across 18 international chapters, running year-round welfare, medical relief, and educational programs.',
-  about_intro_body: 'EMA Manjeri Global Trust is an association and charitable trust linking people from Manjeri, Kerala who live outside Kerala or abroad, while running year-round social welfare and medical relief initiatives.',
+  about_intro_body: 'EMA Manjeri Global is more than an organisation, a club or an expatriate association. Its vision is to grow into a large social community that connects people living in different parts of the world through a shared identity rooted in their hometown, bringing generations, opportunities and resources together.',
   about_trust_sub: 'Registered Charitable Trust · Kerala, India',
   mission_desc: "To unite Manjeri's global diaspora and channel their collective strength into meaningful charitable, educational, and welfare activities that uplift the community back home and abroad.",
   vision_desc: 'A world where every person from Manjeri, regardless of where they live, has a support network and can contribute to the prosperity and well-being of their hometown.',
-  timeline_2003_desc: 'EMA Manjeri Global Trust established in Manjeri, Kerala with a vision to connect the diaspora.',
-  timeline_2007_desc: 'UAE chapter launched — the first international branch of EMA Manjeri Global.',
-  timeline_2010_desc: 'Monthly free medicine distribution started, serving hundreds of underprivileged families.',
+  timeline_2003_desc: 'EMA began approximately 23 years ago as a group of people from Manjeri living in Dubai, with a vision to maintain relationships and stand together.',
+  timeline_2007_desc: 'In 2017, a trust was formed to provide a formal framework ensuring transparency, legal accountability and public trust.',
+  timeline_2010_desc: 'In 2025, Manjeri Global Arts & Sports Club was registered under the Societies Registration Act to increase young people\'s participation in arts, sports and social activities.',
   timeline_2015_desc: 'Chapters established across Europe and North America, reaching 10+ countries.',
   timeline_2020_desc: 'Mobilized ₹50 lakhs in emergency relief aid for community members affected by the pandemic.',
-  timeline_2024_desc: 'Operating 18 active chapters across 15+ countries with 15,000+ expected members.',
+  timeline_2024_desc: 'Today, EMA operates across 40+ countries in 6 global regions — a growing community united by shared roots in Manjeri.',
 
   // ── Charity & Welfare page ──
   charity_body: 'EMA Manjeri Global Trust runs year-round welfare programs providing free medicine, emergency medical aid, educational scholarships, and housing assistance to underprivileged families in Manjeri.',
@@ -101,16 +101,16 @@ const ml: Record<string, string> = {
 
   // ── About page ──
   about_hero_body: 'EMA മഞ്ചേരി ഗ്ലോബൽ ട്രസ്റ്റ് 18 അന്തർദ്ദേശീയ ചാപ്റ്ററുകളിലൂടെ മഞ്ചേരിക്കാരെ ബന്ധിപ്പിക്കുന്നു, വർഷം മുഴുവൻ ക്ഷേമ, വൈദ്യ, വിദ്യാഭ്യാസ പരിപാടികൾ നടത്തുന്നു.',
-  about_intro_body: 'EMA മഞ്ചേരി ഗ്ലോബൽ ട്രസ്റ്റ് കേരളത്തിനു പുറത്ത് ജീവിക്കുന്ന മഞ്ചേരി സ്വദേശികളെ ബന്ധിപ്പിക്കുന്ന ഒരു അസോസിയേഷനും ചാരിറ്റബിൾ ട്രസ്റ്റുമാണ്, വർഷം മുഴുവൻ സാമൂഹ്യ ക്ഷേമ, വൈദ്യ ദുരിതാശ്വാസ പ്രവർത്തനങ്ങൾ നടത്തുന്നു.',
+  about_intro_body: 'EMA മഞ്ചേരി ഗ്ലോബൽ ഒരു സംഘടനയോ ക്ലബ്ബോ പ്രവാസ അസോസിയേഷനോ അല്ല. ലോകത്തിന്റെ വിവിധ ഭാഗങ്ങളിൽ ജീവിക്കുന്ന ആളുകളെ ഒരു പൊതു ഐഡന്റിറ്റിയിലൂടെ ഒന്നിപ്പിക്കുന്ന ഒരു വലിയ സാമൂഹ്യ കൂട്ടായ്മയായി വളരുകയാണ് ഇതിന്റെ ദർശനം.',
   about_trust_sub: 'രജിസ്റ്റേഡ് ചാരിറ്റബിൾ ട്രസ്റ്റ് · കേരളം, ഇന്ത്യ',
   mission_desc: 'മഞ്ചേരിയുടെ ആഗോള പ്രവാസ സമൂഹത്തെ ഒന്നിപ്പിക്കുകയും അവരുടെ കൂട്ടായ ശക്തിയെ അർഥവത്തായ ചാരിറ്റബിൾ, വിദ്യാഭ്യാസ, ക്ഷേമ പ്രവർത്തനങ്ങൾക്കായി ഉപയോഗിക്കുകയും ചെയ്യുക.',
   vision_desc: 'മഞ്ചേരിയിൽ നിന്നുള്ള ഓരോ വ്യക്തിക്കും, അവർ എവിടെ ജീവിച്ചാലും, ഒരു പ്രതിഭ ശൃംഖലയും തങ്ങളുടെ നഗരത്തിന്റെ അഭിവൃദ്ധിക്ക് സംഭാവന ചെയ്യാനുള്ള അവസരവും ഉള്ള ഒരു ലോകം.',
-  timeline_2003_desc: 'EMA മഞ്ചേരി ഗ്ലോബൽ ട്രസ്റ്റ് മഞ്ചേരി, കേരളത്തിൽ പ്രവാസ സമൂഹത്തെ ബന്ധിപ്പിക്കുക എന്ന ദർശനത്തോടെ സ്ഥാപിതം.',
-  timeline_2007_desc: 'UAE ചാപ്റ്റർ ആരംഭിച്ചു — EMA മഞ്ചേരി ഗ്ലോബലിന്റെ ആദ്യ അന്തർദ്ദേശീയ ശാഖ.',
-  timeline_2010_desc: 'ദരിദ്ര കുടുംബങ്ങൾക്ക് സേവനം നൽകി മാസംതോറുമുള്ള സൗജന്യ മരുന്ന് വിതരണം ആരംഭിച്ചു.',
+  timeline_2003_desc: 'EMA ഏകദേശം 23 വർഷം മുൻപ് ദുബായിൽ താമസിക്കുന്ന മഞ്ചേരിക്കാരുടെ ഒരു കൂട്ടായ്മയായി ആരംഭിച്ചു — ബന്ധങ്ങൾ നിലനിർത്താനും ഒരുമിച്ച് നിൽക്കാനും.',
+  timeline_2007_desc: '2017-ൽ ഒരു ട്രസ്റ്റ് രൂപീകരിച്ചു — സ്വച്ഛത, നിയമ ഉത്തരവാദിത്തം, പൊതു വിശ്വാസം എന്നിവ ഉറപ്പാക്കുന്ന ഒരു ഔദ്യോഗിക ചട്ടക്കൂട് സ്ഥാപിക്കാൻ.',
+  timeline_2010_desc: '2025-ൽ, ചെറുപ്പക്കാരുടെ കലകൾ, കായികം, സാമൂഹ്യ പ്രവർത്തനങ്ങൾ എന്നിവയിൽ പങ്കാളിത്തം വർദ്ധിപ്പിക്കാൻ Manjeri Global Arts & Sports Club സൊസൈറ്റി ആക്ട് പ്രകാരം രജിസ്റ്റർ ചെയ്തു.',
   timeline_2015_desc: 'യൂറോപ്പിലും വടക്കേ അമേരിക്കയിലും ചാപ്റ്ററുകൾ സ്ഥാപിച്ച് 10+ രാജ്യങ്ങളിൽ എത്തി.',
   timeline_2020_desc: 'മഹാമാരി ബാധിച്ച സമൂഹ അംഗങ്ങൾക്ക് ₹50 ലക്ഷം അടിയന്തര ദുരിതാശ്വാസ സഹായം.',
-  timeline_2024_desc: '15+ രാജ്യങ്ങളിൽ 18 സജീവ ചാപ്റ്ററുകൾ, 15,000+ പ്രതീക്ഷിത അംഗങ്ങൾ.',
+  timeline_2024_desc: 'ഇന്ന്, EMA 6 ആഗോള മേഖലകളിൽ 40+ രാജ്യങ്ങളിൽ പ്രവർത്തിക്കുന്നു — മഞ്ചേരിയിൽ ഒരു പൊതു വേരുകൾ പങ്കിടുന്ന വളരുന്ന ഒരു സമൂഹം.',
 
   // ── Charity & Welfare page ──
   charity_body: 'EMA മഞ്ചേരി ഗ്ലോബൽ ട്രസ്റ്റ് മഞ്ചേരിയിലെ ദരിദ്ര കുടുംബങ്ങൾക്ക് സൗജന്യ മരുന്ന്, അടിയന്തര വൈദ്യ സഹായം, വിദ്യാഭ്യാസ സ്കോളർഷിപ്പ്, ഭവന സഹായം എന്നിവ നൽകുന്ന വർഷം മുഴുവൻ ക്ഷേമ പരിപാടികൾ നടത്തുന്നു.',
