@@ -113,6 +113,11 @@ export default function HomePage() {
                 <span className="material-symbols-outlined text-title-lg">explore</span>
                 Discover EMA
               </Link>
+              <Link href="/gallery"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/50 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
+                <span className="material-symbols-outlined text-title-lg">photo_library</span>
+                Gallery
+              </Link>
               <a href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
                 target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/50 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
