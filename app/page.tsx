@@ -329,14 +329,19 @@ export default function HomePage() {
 
         {/* ── CTA BANNER ── */}
         <section className="max-w-7xl mx-auto px-page-margin py-section-lg">
-          <div className="rounded-2xl p-gutter-xl text-center flex flex-col items-center gap-gutter-lg shadow-xl"
+          <div className="rounded-2xl px-6 md:px-gutter-xl py-gutter-xl text-center flex flex-col items-center gap-gutter-lg shadow-xl overflow-hidden"
             style={{ background: 'linear-gradient(135deg, #006290 0%, #004f74 100%)' }}>
-            <div className="flex flex-col items-center gap-3">
-              <span className="font-label text-label-sm text-[#7dd3fc] uppercase tracking-widest">
-                {lang === 'ml' ? 'ഇമയുടെ സന്നദ്ധപ്രവർത്തകനാകൂ' : 'Become an EMA Volunteer'}
-              </span>
-              <h2 className="font-display font-bold text-white"
-                style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
+            <div className="flex flex-col items-center gap-3 w-full">
+              {/* Overline — English only; Malayalam heading is self-explanatory */}
+              {lang !== 'ml' && (
+                <span className="font-label text-label-sm text-[#7dd3fc] uppercase tracking-widest">
+                  Become an EMA Volunteer
+                </span>
+              )}
+              <h2
+                className="font-display font-bold text-white w-full break-words"
+                style={{ fontSize: lang === 'ml' ? 'clamp(1.4rem, 5vw, 2.25rem)' : 'clamp(1.75rem, 4vw, 2.5rem)', lineHeight: '1.25' }}
+              >
                 {lang === 'ml' ? 'ഇമയുടെ സന്നദ്ധപ്രവർത്തകനാകൂ' : 'Become an EMA Volunteer'}
               </h2>
             </div>
