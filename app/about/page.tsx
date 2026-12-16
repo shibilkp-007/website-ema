@@ -91,7 +91,7 @@ export default function AboutPage() {
             style={{ background: 'linear-gradient(135deg, #0a1628 0%, #0d2240 35%, #0a3352 65%, #072a44 100%)' }} />
           <div className="absolute inset-0 opacity-5 pointer-events-none"
             style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '36px 36px' }} />
-          <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-light-primary/20 blur-3xl pointer-events-none" />
+          <div className="absolute top-0 left-0 w-72 h-72 rounded-full bg-light-primary/20 blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-prism-magenta/10 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col justify-end pb-20"

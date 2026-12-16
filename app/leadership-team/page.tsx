@@ -124,7 +124,7 @@ const sections = [
     title: 'EMA Manjeri Global Club',
     gradient: 'from-[#2d6a4f] to-[#40916c]',
     members: globalClubMembers,
-    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5',
+    cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
     placeholder: 'Members will be announced soon.',
   },
   {
@@ -133,7 +133,7 @@ const sections = [
     title: 'EMA Manjeri Global Trust',
     gradient: 'from-light-primary to-[#1a56a0]',
     members: trustMembers,
-    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+    cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
     placeholder: null,
   },
   {
@@ -142,7 +142,7 @@ const sections = [
     title: 'EMA Central Committee Dubai',
     gradient: 'from-[#0f4c8a] to-[#1a7abf]',
     members: dubaiMembers,
-    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5',
+    cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
     placeholder: null,
   },
   {
@@ -151,7 +151,7 @@ const sections = [
     title: 'EMA Manjeri Global Advisories',
     gradient: 'from-[#7b2d8b] to-[#a855c8]',
     members: advisoryMembers,
-    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+    cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
     placeholder: 'Advisory members will be announced soon.',
   },
   {
@@ -160,7 +160,7 @@ const sections = [
     title: 'EMA Manjeri Global Patrons',
     gradient: 'from-[#b45309] to-[#d97706]',
     members: patronMembers,
-    cols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4',
+    cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
     placeholder: 'Patron members will be announced soon.',
   },
 ]
@@ -183,7 +183,7 @@ export default function LeadershipPage() {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-prism-amber/15 blur-3xl" />
+        <div className="absolute top-0 left-0 w-72 h-72 rounded-full bg-prism-amber/15 blur-3xl" />
         <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-prism-blue/15 blur-3xl" />
       </div>
       <Navbar />
@@ -254,7 +254,7 @@ export default function LeadershipPage() {
 
                 {/* ── Accordion Body ── */}
                 {isOpen && (
-                  <div className="bg-light-surface-container-lowest/60 px-8 py-8">
+                  <div className="bg-light-surface-container-lowest/60 px-4 md:px-8 py-6 md:py-8">
                     {sec.members.length === 0 ? (
                       <div className="flex flex-col items-center justify-center py-12 gap-3">
                         <span className="material-symbols-outlined text-5xl text-light-on-surface-variant/40">group</span>

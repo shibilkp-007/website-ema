@@ -62,7 +62,7 @@ export default function CharityWelfarePage() {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-prism-magenta/15 blur-3xl"></div>
+        <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-prism-magenta/15 blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-prism-green/10 blur-3xl"></div>
       </div>
       <Navbar />

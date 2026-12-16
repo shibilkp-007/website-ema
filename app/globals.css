@@ -169,6 +169,17 @@
 }
 
 @layer base {
+  html {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    position: relative;
+  }
+
   .material-symbols-outlined,
   .material-symbols-rounded,
   .material-symbols-sharp,

@@ -63,9 +63,9 @@ export default function HomePage() {
           style={{ minHeight: '580px', background: 'linear-gradient(135deg, #003a52 0%, #005f7a 40%, #006290 70%, #0a4a7c 100%)' }}>
 
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-light-primary/20 blur-3xl" />
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-prism-magenta/10 blur-3xl" />
+            <div className="absolute top-0 left-0 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-light-primary/20 blur-3xl" />
+            <div className="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-prism-magenta/10 blur-3xl" />
             <div className="absolute inset-0 opacity-5"
               style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
           </div>
