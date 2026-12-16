@@ -331,25 +331,24 @@ export default function HomePage() {
         <section className="max-w-7xl mx-auto px-page-margin py-section-lg">
           <div className="rounded-2xl p-gutter-xl text-center flex flex-col items-center gap-gutter-lg shadow-xl"
             style={{ background: 'linear-gradient(135deg, #006290 0%, #004f74 100%)' }}>
-            <h2 className="font-display font-bold text-white"
-              style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
-              Join Our Global Community
-            </h2>
-            <p className="font-body text-body-lg text-white/80 max-w-prose">{t('cta_body')}</p>
-            <p className="font-label text-label-lg text-[#7dd3fc] font-semibold">
-              Beyond Borders, Together.
-            </p>
+            <div className="flex flex-col items-center gap-3">
+              <span className="font-label text-label-sm text-[#7dd3fc] uppercase tracking-widest">
+                {lang === 'ml' ? 'ഇമയുടെ സന്നദ്ധപ്രവർത്തകനാകൂ' : 'Become an EMA Volunteer'}
+              </span>
+              <h2 className="font-display font-bold text-white"
+                style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
+                {lang === 'ml' ? 'ഇമയുടെ സന്നദ്ധപ്രവർത്തകനാകൂ' : 'Become an EMA Volunteer'}
+              </h2>
+            </div>
+            <p className="font-body text-body-lg text-white/80 max-w-prose">{t('cta_body_p1')}</p>
+            <p className="font-body text-body-lg text-white/90 max-w-prose">{t('cta_body_p2')}</p>
             <div className="flex flex-wrap gap-gutter-md justify-center">
               <a href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
                 target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-light-primary font-label text-label-lg hover:scale-105 transition-all duration-300 shadow-lg">
                 <span className="material-symbols-outlined">person_add</span>
-                Get Involved
+                Join EMA
               </a>
-              <Link href="/about"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-white/40 text-white font-label text-label-lg hover:bg-white/10 hover:border-white transition-all duration-300">
-                Learn More
-              </Link>
             </div>
           </div>
         </section>
