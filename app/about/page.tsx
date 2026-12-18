@@ -144,7 +144,16 @@ export default function AboutPage() {
                 {t('about_intro_body')}
               </p>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-                EMA's new vision is to unite people from Manjeri living around the world, create new opportunities for the younger generation, support local enterprises, encourage arts, sports and cultural activities, and contribute to the development of Manjeri and its surrounding areas.
+                {t('about_intro_body2')}
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                {t('about_intro_body3')}
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                {t('about_intro_body4')}
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                {t('about_intro_body5')}
               </p>
 
             </div>
