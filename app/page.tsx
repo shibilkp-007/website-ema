@@ -1,121 +1,10 @@
 'use client'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from './context/LanguageContext'
-
-// ── Scroll-reveal pillar row ──────────────────────────────────────────────────
-function useReveal() {
-  const ref = React.useRef<HTMLDivElement>(null)
-  const [revealed, setRevealed] = React.useState(false)
-  React.useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setRevealed(true); obs.disconnect() } },
-      { threshold: 0.12 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return { ref, revealed }
-}
-
-interface PillarContent { title: string; tagline: string; desc: string; detail: string }
-interface PillarData { icon: string; color: string; en: PillarContent; ml: PillarContent }
-
-function PillarRow({
-  index, pillar, content, flip, isOpen, lang, onToggle,
-}: {
-  index: number
-  pillar: PillarData
-  content: PillarContent
-  flip: boolean
-  isOpen: boolean
-  lang: string
-  onToggle: () => void
-}) {
-  const row = useReveal()
-  const text = useReveal()
-
-  // Extract solid accent from gradient for left border
-  const accent = pillar.color.match(/from-\[([^\]]+)\]/)?.[1] ?? '#666'
-
-  return (
-    <div
-      ref={row.ref}
-      className={`blur-reveal${row.revealed ? ' revealed' : ''} w-full border-b border-black/5`}
-      style={{ borderLeft: `6px solid ${accent}` }}
-    >
-      <div className={`max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 flex flex-col ${flip ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-10 md:gap-16`}>
-
-        {/* Colour panel — icon + number */}
-        <div
-          className={`shrink-0 w-full md:w-56 flex flex-row md:flex-col items-center justify-center gap-5 py-8 px-6 rounded-2xl bg-gradient-to-br ${pillar.color} shadow-lg`}
-        >
-          <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
-            <span className="material-symbols-outlined text-white" style={{ fontSize: '2.25rem' }}>{pillar.icon}</span>
-          </div>
-          <span
-            className="font-display font-bold text-white/30 select-none leading-none"
-            style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)' }}
-          >
-            {String(index + 1).padStart(2, '0')}
-          </span>
-        </div>
-
-        {/* Text content */}
-        <div
-          ref={text.ref}
-          className={`blur-reveal delay-2${text.revealed ? ' revealed' : ''} flex-1 flex flex-col gap-4`}
-        >
-          <p className="font-label text-label-sm uppercase tracking-widest" style={{ color: accent }}>
-            {content.tagline}
-          </p>
-          <h3
-            className="font-display font-bold text-light-on-surface leading-tight"
-            style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}
-          >
-            {content.title}
-          </h3>
-          <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
-            {content.desc}
-          </p>
-
-          {/* Expandable detail */}
-          {isOpen && (
-            <div className="flex flex-col gap-3 mt-1">
-              {content.detail.split('\n\n').map((para, j) => (
-                <p key={j} className="font-body text-body-md text-light-on-surface-variant leading-relaxed max-w-2xl">
-                  {para}
-                </p>
-              ))}
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={onToggle}
-            className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-label text-label-lg text-white cursor-pointer transition-all duration-200 hover:opacity-90 hover:scale-105 w-fit shadow-md"
-            style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }}
-          >
-            {isOpen
-              ? (lang === 'ml' ? 'ചുരുക്കുക' : 'Show less')
-              : (lang === 'ml' ? 'കൂടുതൽ അറിയുക' : 'Learn more')}
-            <span
-              className="material-symbols-outlined text-base transition-transform duration-200"
-              style={{ transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}
-            >
-              arrow_forward
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default function HomePage() {
   const { t, lang } = useLanguage()
@@ -205,22 +94,6 @@ export default function HomePage() {
       },
     },
     {
-      icon: 'favorite',
-      color: 'from-[#4B0082] to-[#6A1FA0]',      // Indigo
-      en: {
-        title: 'Career Connect',
-        tagline: 'Guidance Today. Opportunities Tomorrow.',
-        desc: 'Every young person deserves access to the right guidance and opportunities to build a successful future. EMA aims to connect students and job seekers with experienced members and professionals in India and overseas who can share practical knowledge, career insights and valuable guidance.',
-        detail: 'Through career mentoring, skill development programmes, soft skills training, leadership development, communication and interview preparation, we seek to equip individuals to face a competitive world with confidence. Our global network can become a bridge between local talent and opportunities across the world.',
-      },
-      ml: {
-        title: 'കരിയർ കണക്ട്',
-        tagline: 'ഇന്ന് മാർഗദർശനം. നാളെ പുതിയ അവസരങ്ങൾ.',
-        desc: 'വിജയകരമായ ഒരു ഭാവി കെട്ടിപ്പടുക്കാൻ ഓരോ വിദ്യാർത്ഥിക്കും ഉദ്യോഗാർത്ഥിക്കും ശരിയായ മാർഗനിർദേശവും അവസരങ്ങളും ലഭിക്കണം. ഇന്ത്യയിലും വിദേശത്തുമുള്ള പരിചയസമ്പന്നരായ അംഗങ്ങളെയും പ്രൊഫഷണലുകളെയും വിദ്യാർഥികളുമായും ജോലി അന്വേഷിക്കുന്നവരുമായും ബന്ധിപ്പിച്ച് പ്രായോഗിക അറിവും തൊഴിൽമേഖലയിലെ അനുഭവങ്ങളും മാർഗനിർദേശങ്ങളും പങ്കുവെക്കുകയാണ് ഇമയുടെ ലക്ഷ്യം.',
-        detail: 'കരിയർ മെന്ററിംഗ്, നൈപുണ്യ വികസന പരിപാടികൾ, സോഫ്റ്റ് സ്കിൽ പരിശീലനം, നേതൃത്വ വികസനം, ആശയവിനിമയ പരിശീലനം, അഭിമുഖങ്ങൾ നേരിടാനുള്ള തയ്യാറെടുപ്പ് തുടങ്ങിയവയിലൂടെ ആത്മവിശ്വാസത്തോടെ മത്സരാധിഷ്ഠിത ലോകത്തെ അഭിമുഖീകരിക്കാൻ വ്യക്തികളെ പ്രാപ്തരാക്കുന്നു. പ്രാദേശിക പ്രതിഭകളെയും ലോകമെമ്പാടുമുള്ള അവസരങ്ങളെയും ബന്ധിപ്പിക്കുന്ന പാലമായി നമ്മുടെ ആഗോള ശൃംഖല മാറട്ടെ.',
-      },
-    },
-    {
       icon: 'groups',
       color: 'from-[#8B00FF] to-[#6A00D4]',      // Violet
       en: {
@@ -234,6 +107,22 @@ export default function HomePage() {
         tagline: 'അതിരുകൾക്കപ്പുറം, ഒരുമിച്ച്.',
         desc: 'ആളുകൾ പരസ്പരം ബന്ധപ്പെടുകയും ആശയവിനിമയം നടത്തുകയും അറിവും അനുഭവങ്ങളും പങ്കുവെക്കുകയും ചെയ്യുമ്പോഴാണ് ഒരു ആഗോള ശൃംഖല യഥാർത്ഥ അർത്ഥത്തിൽ സജീവമാകുന്നത്. മഞ്ചേരിയിലെയും സമീപത്തെ 18 പഞ്ചായത്തുകളിലെയും ലോകത്തിന്റെ വിവിധ ഭാഗങ്ങളിൽ കഴിയുന്ന നാട്ടുകാരെ ഓൺലൈൻ മീറ്റിംഗുകളിലൂടെയും ചർച്ചകളിലൂടെയും സംവേദനാത്മക പരിപാടികളിലൂടെയും ഒരുമിപ്പിക്കുന്ന വേദിയാണ് ഇമ ഗ്ലോബൽ കണക്ട്.',
         detail: 'ജനപ്രതിനിധികൾ, പ്രമുഖ വ്യക്തിത്വങ്ങൾ, കലാകാരന്മാർ, പ്രൊഫഷണലുകൾ, സംരംഭകർ എന്നിവരുമായുള്ള സംവാദങ്ങൾ, വിദഗ്ദ്ധരുടെ പ്രഭാഷണങ്ങൾ, കരിയർ മാർഗനിർദേശങ്ങൾ, അവതരണങ്ങൾ, അനുഭവപങ്കുവെക്കലുകൾ തുടങ്ങിയവയിലൂടെ അറിവും അവസരങ്ങളും കൈമാറാനുള്ള വേദിയാകും ഇത്. അതിരുകൾക്കപ്പുറം ആശയങ്ങൾ സഞ്ചരിക്കുകയും അറിവുകൾ പങ്കുവെക്കപ്പെടുകയും ബന്ധങ്ങൾ കൂടുതൽ ശക്തമാകുകയും ചെയ്യുന്ന ഒരു ആഗോള കൂട്ടായ്മ.',
+      },
+    },
+    {
+      icon: 'favorite',
+      color: 'from-[#4B0082] to-[#6A1FA0]',      // Indigo
+      en: {
+        title: 'Career Connect',
+        tagline: 'Guidance Today. Opportunities Tomorrow.',
+        desc: 'Every young person deserves access to the right guidance and opportunities to build a successful future. EMA aims to connect students and job seekers with experienced members and professionals in India and overseas who can share practical knowledge, career insights and valuable guidance.',
+        detail: 'Through career mentoring, skill development programmes, soft skills training, leadership development, communication and interview preparation, we seek to equip individuals to face a competitive world with confidence. Our global network can become a bridge between local talent and opportunities across the world.',
+      },
+      ml: {
+        title: 'കരിയർ കണക്ട്',
+        tagline: 'ഇന്ന് മാർഗദർശനം. നാളെ പുതിയ അവസരങ്ങൾ.',
+        desc: 'വിജയകരമായ ഒരു ഭാവി കെട്ടിപ്പടുക്കാൻ ഓരോ വിദ്യാർത്ഥിക്കും ഉദ്യോഗാർത്ഥിക്കും ശരിയായ മാർഗനിർദേശവും അവസരങ്ങളും ലഭിക്കണം. ഇന്ത്യയിലും വിദേശത്തുമുള്ള പരിചയസമ്പന്നരായ അംഗങ്ങളെയും പ്രൊഫഷണലുകളെയും വിദ്യാർഥികളുമായും ജോലി അന്വേഷിക്കുന്നവരുമായും ബന്ധിപ്പിച്ച് പ്രായോഗിക അറിവും തൊഴിൽമേഖലയിലെ അനുഭവങ്ങളും മാർഗനിർദേശങ്ങളും പങ്കുവെക്കുകയാണ് ഇമയുടെ ലക്ഷ്യം.',
+        detail: 'കരിയർ മെന്ററിംഗ്, നൈപുണ്യ വികസന പരിപാടികൾ, സോഫ്റ്റ് സ്കിൽ പരിശീലനം, നേതൃത്വ വികസനം, ആശയവിനിമയ പരിശീലനം, അഭിമുഖങ്ങൾ നേരിടാനുള്ള തയ്യാറെടുപ്പ് തുടങ്ങിയവയിലൂടെ ആത്മവിശ്വാസത്തോടെ മത്സരാധിഷ്ഠിത ലോകത്തെ അഭിമുഖീകരിക്കാൻ വ്യക്തികളെ പ്രാപ്തരാക്കുന്നു. പ്രാദേശിക പ്രതിഭകളെയും ലോകമെമ്പാടുമുള്ള അവസരങ്ങളെയും ബന്ധിപ്പിക്കുന്ന പാലമായി നമ്മുടെ ആഗോള ശൃംഖല മാറട്ടെ.',
       },
     },
   ]
@@ -367,33 +256,24 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl"
-                style={{ background: 'linear-gradient(135deg, #e8f4fd 0%, #dbeeff 60%, #f0e8ff 100%)', minHeight: '300px' }}>
-                <div className="absolute top-[-30px] right-[-30px] w-40 h-40 rounded-full bg-light-primary/10 blur-2xl" />
-                <div className="relative z-10 flex flex-col items-center justify-center gap-4 py-10 px-6 text-center">
-                  <div className="w-36 h-36 rounded-xl bg-white shadow-lg flex items-center justify-center overflow-hidden">
-                    <Image src="/ema-arts-sports-logo.jpeg" alt="EMA Manjeri Global" width={144} height={144} className="object-contain w-full h-full" />
-                  </div>
-                  <div>
-                    <p className="font-display font-bold text-title-lg text-light-on-surface">EMA Manjeri Global</p>
-                    <p className="font-body text-body-md text-light-primary font-semibold">A Community That Travels With You</p>
-                  </div>
-                  <div className="flex flex-wrap justify-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-primary shadow-sm">Est. 2003</span>
-                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant shadow-sm">40+ Countries</span>
-                    <span className="px-3 py-1 rounded-full bg-white border border-light-outline-variant/40 font-label text-label-sm text-light-on-surface-variant shadow-sm">15,000+ Members</span>
-                  </div>
-                </div>
+              <div className="relative rounded-2xl overflow-hidden shadow-xl" style={{ minHeight: '300px' }}>
+                <Image
+                  src="/home page pic.jpeg"
+                  alt="EMA Manjeri Global"
+                  width={800}
+                  height={600}
+                  className="w-full h-full object-cover"
+                  style={{ display: 'block' }}
+                />
               </div>
             </div>
           </div>
         </section>
 
         {/* ── 7 COLOURS OF EMA ── */}
-        <section className="w-full">
-          {/* Section header */}
-          <div className="bg-light-surface-container-low py-section-md">
-            <div className="max-w-7xl mx-auto px-page-margin text-center flex flex-col items-center gap-3">
+        <section className="bg-light-surface-container-low py-section-md">
+          <div className="max-w-7xl mx-auto px-page-margin">
+            <div className="text-center mb-gutter-xl flex flex-col items-center gap-3">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm uppercase tracking-widest">
                 {lang === 'ml' ? 'സ്പെക്ട്രൽ ബ്രില്യൻസ്' : 'Spectral Brilliance'}
               </span>
@@ -404,52 +284,64 @@ export default function HomePage() {
               <p className="font-label text-label-lg text-light-primary font-semibold">
                 {lang === 'ml' ? 'ഏഴ് മേഖലകൾ. ഒരു കാഴ്ചപ്പാട്. ഒരു കൂട്ടായ്മ.' : 'Seven Dimensions. One Vision. One Community.'}
               </p>
-              <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl mt-1">
+              <p className="font-body text-body-lg text-light-on-surface-variant max-w-2xl mx-auto mt-1">
                 {lang === 'ml'
                   ? 'കണ്ണിന് സംരക്ഷണമേകുന്ന കൺപോളയാണ് ഇമ. ഏഴ് വർണങ്ങൾ ചേർന്ന് ഒരു സ്പെക്ട്രം രൂപപ്പെടുന്നതുപോലെ, ഏഴ് മേഖലകളിലൂടെ മഞ്ചേരിയെ ബന്ധിതവും ശാക്തീകരിക്കപ്പെട്ടതും പുരോഗമനപരവുമായ ഒരു സമൂഹമാക്കി വളർത്തുകയാണ് നമ്മുടെ ലക്ഷ്യം.'
                   : 'Inspired by the meaning of ഇമ (eyelid), EMA stands for protecting, nurturing and broadening the vision of our community. Like seven colours forming one spectrum, our seven pillars bring together different dimensions of community life towards one shared vision.'}
               </p>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+              {pillars.map((p, i) => {
+                const content = lang === 'ml' ? p.ml : p.en
+                const isOpen = expandedPillar === i
+                const accent = p.color.match(/from-\[([^\]]+)\]/)?.[1] ?? '#666'
+                return (
+                  <div key={i}
+                    className="bg-white rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+                    {/* Colour header */}
+                    <div className={`bg-gradient-to-br ${p.color} flex items-center justify-center p-6`}>
+                      <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                        <span className="material-symbols-outlined text-white" style={{ fontSize: '2rem' }}>{p.icon}</span>
+                      </div>
+                    </div>
+                    <div className="p-gutter-lg flex flex-col gap-2 flex-1">
+                      <h3 className="font-headline text-title-lg text-light-on-surface">{content.title}</h3>
+                      <p className="font-label text-label-sm font-semibold" style={{ color: accent }}>{content.tagline}</p>
+                      <p className="font-body text-body-md text-light-on-surface-variant flex-1">{content.desc}</p>
+
+                      {/* Expanded detail */}
+                      {isOpen && (
+                        <div className="mt-2 flex flex-col gap-2">
+                          {content.detail.split('\n\n').map((para, j) => (
+                            <p key={j} className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+                              {para}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Toggle button */}
+                      <button
+                        type="button"
+                        onClick={() => setExpandedPillar(isOpen ? null : i)}
+                        className="inline-flex items-center gap-1 font-label text-label-lg hover:underline mt-2 w-fit cursor-pointer"
+                        style={{ color: accent }}
+                      >
+                        {isOpen
+                          ? (lang === 'ml' ? 'ചുരുക്കുക' : 'Show less')
+                          : (lang === 'ml' ? 'കൂടുതൽ അറിയുക' : 'Learn more')}
+                        <span className="material-symbols-outlined text-title-md"
+                          style={{ transition: 'transform 0.2s', transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}>
+                          arrow_forward
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
-
-          {/* Inject scroll-reveal keyframes once */}
-          <style>{`
-            @keyframes blurReveal {
-              from { filter: blur(14px); opacity: 0; transform: translateY(28px); }
-              to   { filter: blur(0px);  opacity: 1; transform: translateY(0); }
-            }
-            .blur-reveal {
-              opacity: 0;
-              filter: blur(14px);
-              transform: translateY(28px);
-            }
-            .blur-reveal.revealed {
-              animation: blurReveal 0.85s cubic-bezier(0.22,1,0.36,1) forwards;
-            }
-            .blur-reveal.revealed.delay-1 { animation-delay: 0.1s; }
-            .blur-reveal.revealed.delay-2 { animation-delay: 0.2s; }
-            .blur-reveal.revealed.delay-3 { animation-delay: 0.32s; }
-          `}</style>
-
-          {/* Full-width rows */}
-          {pillars.map((p, i) => {
-            const content = lang === 'ml' ? p.ml : p.en
-            const isOpen = expandedPillar === i
-            const flip = i % 2 === 1   // alternate icon side
-
-            return (
-              <PillarRow
-                key={i}
-                index={i}
-                pillar={p}
-                content={content}
-                flip={flip}
-                isOpen={isOpen}
-                lang={lang}
-                onToggle={() => setExpandedPillar(isOpen ? null : i)}
-              />
-            )
-          })}
         </section>
 
         {/* ── OUR LEGACY ── */}
