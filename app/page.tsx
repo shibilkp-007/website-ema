@@ -256,14 +256,13 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl" style={{ minHeight: '300px' }}>
+              <div className="rounded-2xl overflow-hidden shadow-xl bg-white">
                 <Image
                   src="/home page pic.jpeg"
                   alt="EMA Manjeri Global"
                   width={800}
                   height={600}
-                  className="w-full h-full object-cover"
-                  style={{ display: 'block' }}
+                  className="w-full h-auto block"
                 />
               </div>
             </div>
