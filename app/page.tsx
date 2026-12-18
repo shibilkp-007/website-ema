@@ -305,7 +305,7 @@ export default function HomePage() {
                       </div>
                     </div>
                     <div className="p-gutter-lg flex flex-col gap-2 flex-1">
-                      <h3 className="font-headline font-bold text-title-lg text-light-on-surface">{content.title}</h3>
+                      <h3 className="font-headline font-bold text-2xl text-light-on-surface">{content.title}</h3>
                       <p className="font-label text-label-sm font-semibold" style={{ color: accent }}>{content.tagline}</p>
                       <p className="font-body text-body-md text-light-on-surface-variant flex-1">{content.desc}</p>
 
