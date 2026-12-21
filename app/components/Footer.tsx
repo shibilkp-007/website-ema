@@ -128,7 +128,7 @@ export default function Footer() {
             </div>
             <div className="flex items-center gap-gutter-sm">
               <span className="material-symbols-outlined text-light-on-surface-variant text-title-md">mail</span>
-              <a href="mailto:info@emamanjeri.org" className="font-body text-body-md text-light-primary hover:underline">info@emamanjeri.org</a>
+              <a href="mailto:club.manjeriglobal@gmail.com" className="font-body text-body-md text-light-primary hover:underline">club.manjeriglobal@gmail.com</a>
             </div>
           </address>
         </div>

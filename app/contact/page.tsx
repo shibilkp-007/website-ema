@@ -35,8 +35,8 @@ export default function ContactPage() {
               <div className="flex flex-col gap-gutter-md">
                 {[
                   { icon: 'location_on', label: 'Head Office', value: t('contact_office_val') },
-                  { icon: 'mail', label: 'Email', value: 'info@emamanjeri.org' },
-                  { icon: 'phone', label: 'Phone', value: '+91 483 276 XXXX' },
+                  { icon: 'mail', label: 'Email', value: 'club.manjeriglobal@gmail.com' },
+                  { icon: 'phone', label: 'Phone', value: '+91 75929 79297 (Shaji Kizhakathra)\n+971 50 880 5270 (Suresh Chundayil)\n+971 55 565 6865 (Faizal Avunhippurath)\n+91 95441 22222 (Shabeer Pappini)' },
                   { icon: 'schedule', label: 'Office Hours', value: t('contact_hours_val') },
                 ].map((contact) => (
                   <div key={contact.label} className="flex items-start gap-gutter-md rounded-lg bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 p-gutter-md">

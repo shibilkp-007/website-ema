@@ -27,11 +27,12 @@ export default function ContactForm() {
         <label className="font-label text-label-lg text-light-on-surface">Subject</label>
         <select className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest/90 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
           <option value="">Select a topic...</option>
-          <option value="membership">Membership Inquiry</option>
-          <option value="welfare">Welfare / Aid Application</option>
-          <option value="event">Event / RSVP</option>
-          <option value="donation">Donation</option>
-          <option value="general">General Inquiry</option>
+          <option value="medical">Medical</option>
+          <option value="education">Education</option>
+          <option value="higher-study">Higher Study</option>
+          <option value="pain-palliative">Pain &amp; Palliative</option>
+          <option value="ex-pravasi">Ex Pravasi</option>
+          <option value="others">Others</option>
         </select>
       </div>
       <div className="flex flex-col gap-gutter-xs">

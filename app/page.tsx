@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from './context/LanguageContext'
+import VolunteerForm from './components/VolunteerForm'
 
 export default function HomePage() {
   const { t, lang } = useLanguage()
@@ -463,14 +464,21 @@ export default function HomePage() {
             </div>
             <p className="font-body text-body-lg text-white/80 max-w-prose">{t('cta_body_p1')}</p>
             <p className="font-body text-body-lg text-white/90 max-w-prose">{t('cta_body_p2')}</p>
-            <div className="flex flex-wrap gap-gutter-md justify-center">
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
-                target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-light-primary font-label text-label-lg hover:scale-105 transition-all duration-300 shadow-lg">
-                <span className="material-symbols-outlined">person_add</span>
-                Join EMA
-              </a>
-            </div>
+            <VolunteerForm />
+          </div>
+        </section>
+
+        {/* ── PARTNER IMAGE BANNER ── */}
+        <section className="max-w-7xl mx-auto px-page-margin pb-section-lg">
+          <div className="rounded-2xl overflow-hidden shadow-xl"
+            style={{ background: 'linear-gradient(135deg, #006290 0%, #004f74 100%)' }}>
+            <Image
+              src="/home image parnter.jpeg"
+              alt="EMA Manjeri Global Partners"
+              width={1200}
+              height={600}
+              className="w-full h-auto block"
+            />
           </div>
         </section>
 
