@@ -444,6 +444,25 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ── EMA JOIN IMAGE BANNER ── */}
+        <section className="max-w-7xl mx-auto px-page-margin pt-section-lg pb-0">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:scale-[1.01] transition-all duration-300"
+            style={{ background: 'linear-gradient(135deg, #006290 0%, #004f74 100%)' }}
+          >
+            <Image
+              src="/ema join image1.jpeg"
+              alt="Join EMA Manjeri Global"
+              width={1200}
+              height={600}
+              className="w-full h-auto block"
+            />
+          </a>
+        </section>
+
         {/* ── CTA BANNER ── */}
         <section className="max-w-7xl mx-auto px-page-margin py-section-lg">
           <div className="rounded-2xl px-6 md:px-gutter-xl py-gutter-xl text-center flex flex-col items-center gap-gutter-lg shadow-xl overflow-hidden"
