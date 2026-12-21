@@ -207,7 +207,7 @@ const sections = [
     gradient: 'from-[#7b2d8b] to-[#a855c8]',
     members: advisoryMembers,
     cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
-    placeholder: 'Advisory members will be announced soon.',
+    placeholder: 'Members will be displayed soon.',
   },
   {
     id: 'patrons',
@@ -216,7 +216,7 @@ const sections = [
     gradient: 'from-[#b45309] to-[#d97706]',
     members: patronMembers,
     cols: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
-    placeholder: 'Patron members will be announced soon.',
+    placeholder: 'Members will be displayed soon.',
   },
 ]
 

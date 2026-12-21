@@ -428,58 +428,11 @@ export default function MembersDirectoryPage() {
                         </div>
 
                         {/* Member Cards Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-                          {country.members.map((member, i) => (
-                            <article
-                              key={`${member.name}-${i}`}
-                              className="bg-white rounded-xl border border-light-outline-variant/30 shadow-sm p-4 flex flex-col gap-2 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
-                            >
-                              {/* Avatar + Name */}
-                              <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
-                                  <span className="font-display font-bold text-light-primary text-sm select-none">
-                                    {member.name.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase()}
-                                  </span>
-                                </div>
-                                <div className="min-w-0">
-                                  <p className="font-headline font-semibold text-sm text-light-on-surface leading-snug truncate">
-                                    {member.name}
-                                  </p>
-                                  <p className="font-label text-label-sm text-light-on-surface-variant truncate">
-                                    {member.occupation}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="border-t border-light-outline-variant/20 pt-2 flex flex-col gap-1.5">
-                                {/* Current location */}
-                                <div className="flex items-center gap-2 text-xs text-light-on-surface-variant">
-                                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-light-primary/70">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
-                                  </svg>
-                                  <span className="truncate">{member.location}</span>
-                                </div>
-                                {/* Hometown */}
-                                <div className="flex items-center gap-2 text-xs text-light-on-surface-variant">
-                                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-amber-500">
-                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-                                  </svg>
-                                  <span className="truncate">{member.hometown}</span>
-                                </div>
-                                {/* WhatsApp */}
-                                <a
-                                  href={`https://wa.me/${member.phone.replace(/\D/g, '')}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center gap-2 text-xs text-[#25D366] hover:text-[#128C7E] transition-colors duration-150"
-                                  aria-label={`WhatsApp ${member.name}`}
-                                >
-                                  <WhatsAppIcon />
-                                  <span className="truncate">{member.phone}</span>
-                                </a>
-                              </div>
-                            </article>
-                          ))}
+                        <div className="flex items-center justify-center py-8 gap-3">
+                          <span className="material-symbols-outlined text-3xl text-light-on-surface-variant/40">group</span>
+                          <p className="font-body text-body-lg text-light-on-surface-variant">
+                            Members will be displayed soon.
+                          </p>
                         </div>
 
                         {/* Divider between countries */}
