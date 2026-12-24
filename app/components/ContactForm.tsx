@@ -1,64 +1,40 @@
 'use client'
 
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScjQEc7VDJV2260RqVoRiGIiH0L8LBGPZZw-_QxeWrr0C2T7Q/viewform?usp=header'
+
 export default function ContactForm() {
   return (
-    <form className="flex flex-col gap-gutter-md" onSubmit={(e) => e.preventDefault()}>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-        <div className="flex flex-col gap-gutter-xs">
-          <label className="font-label text-label-lg text-light-on-surface">Full Name *</label>
-          <input
-            type="text"
-            required
-            placeholder="Your full name"
-            className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest/90 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"
-          />
-        </div>
-        <div className="flex flex-col gap-gutter-xs">
-          <label className="font-label text-label-lg text-light-on-surface">Email *</label>
-          <input
-            type="email"
-            required
-            placeholder="your@email.com"
-            className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest/90 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"
-          />
-        </div>
+    <div className="flex flex-col gap-6">
+      {/* Embedded Google Form */}
+      <div className="w-full rounded-2xl overflow-hidden border border-light-outline-variant/40 shadow-md"
+        style={{ minHeight: '600px' }}>
+        <iframe
+          src={FORM_URL}
+          width="100%"
+          height="600"
+          frameBorder="0"
+          marginHeight={0}
+          marginWidth={0}
+          title="EMA Contact Form"
+          className="w-full"
+          style={{ minHeight: '600px' }}
+        >
+          Loading…
+        </iframe>
       </div>
-      <div className="flex flex-col gap-gutter-xs">
-        <label className="font-label text-label-lg text-light-on-surface">Subject</label>
-        <select className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest/90 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
-          <option value="">Select a topic...</option>
-          <option value="medical">Medical</option>
-          <option value="education">Education</option>
-          <option value="higher-study">Higher Study</option>
-          <option value="pain-palliative">Pain &amp; Palliative</option>
-          <option value="ex-pravasi">Ex Pravasi</option>
-          <option value="others">Others</option>
-        </select>
-      </div>
-      <div className="flex flex-col gap-gutter-xs">
-        <label className="font-label text-label-lg text-light-on-surface">Phone (optional)</label>
-        <input
-          type="tel"
-          placeholder="+91 or international number"
-          className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest/90 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"
-        />
-      </div>
-      <div className="flex flex-col gap-gutter-xs">
-        <label className="font-label text-label-lg text-light-on-surface">Message *</label>
-        <textarea
-          required
-          rows={5}
-          placeholder="Write your message here..."
-          className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest/90 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none resize-none"
-        />
-      </div>
-      <button
-        type="submit"
-        className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity shadow-md"
-      >
-        <span className="material-symbols-outlined">send</span>
-        Send Message
-      </button>
-    </form>
+
+      {/* Fallback open-in-new-tab link */}
+      <p className="font-body text-body-sm text-light-on-surface-variant text-center">
+        Having trouble viewing the form?{' '}
+        <a
+          href={FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-light-primary hover:underline font-semibold"
+        >
+          Open in a new tab →
+        </a>
+      </p>
+    </div>
   )
 }
